@@ -1,4 +1,4 @@
-# Recent features
+# What's new
 
 This page summarizes the current source tree. It is not a release announcement:
 features may require updating your installed VODUM. Back up before upgrades;
@@ -38,7 +38,7 @@ and you can save your own order per list.
 
 ## Monitoring
 
-- The [user map](monitoring-map.md) explores playback locations, live state,
+- The [location map](monitoring-map.md) explores playback locations, live state,
   server/country filters, heatmaps and historical playback over a selected period.
 - [Library growth](library-growth.md) reports the net change of films/episodes
   and file size over 7 days, 30 days or 1 year, between two scans. Media
@@ -87,14 +87,10 @@ when several series match.
 
 ## Background work and responsiveness
 
-Monitoring has a dedicated serial worker lane, separate from general work and
-collections. Portal media requests have their own durable queue. Restore waits
-for running work and suspends new starts until restart.
-
-User and server lists avoid unnecessary joins; public assets avoid authentication
-settings reads. These are implementation improvements, not production latency
-guarantees. See [Performance](performance.md) for measurement tools and remaining
-sources of waiting.
+Monitoring has its own task queue, so live updates no longer wait behind imports
+or campaigns. Portal media requests have their own queue too, and a restore waits
+for running tasks before replacing the data. Several lists and pages load faster.
+See [Performance](performance.md) to measure response times.
 
 ## Upgrade notes
 
@@ -102,8 +98,6 @@ The Docker image now uses Python 3.14 on Debian 13 (trixie). Updating the
 container is enough; if you build the image yourself, rebuild it from the
 current Dockerfile.
 
-Deploy Python, templates and static files together and restart the application.
-The bootstrap creates the storage required for media-request jobs, persisted
-collection results and library-growth snapshots. Allow the first growth task
-and collection synchronization to finish before interpreting missing results.
-A failed refresh preserves the last usable measurement when one exists.
+On the first start after updating, VODUM prepares its database for the new
+features. Library growth needs two daily scans, and collections need one run,
+before their results appear.

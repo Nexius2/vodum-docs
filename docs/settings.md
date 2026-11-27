@@ -1,47 +1,44 @@
 # Settings
 
-Settings groups common instance behavior. Subscription behavior, communication
-configuration and the user portal also have their own dedicated screens.
+**Settings** holds the general options of your VODUM instance. Subscriptions,
+Communications and the user portal have their own settings screens.
 
 ## General
 
-Choose interface language, timezone, support contact email, application name
-and uploaded logo. Branding is shared by administration and the user portal.
-Supported logo uploads use the formats shown in the form; selecting/removing
-an image takes effect when the form is saved.
+Interface language, time zone, support email, application name and logo. The
+name and logo are also used by the user portal. A new or removed logo applies
+when you save the form.
 
-Anonymous aggregate telemetry is opt-in. It may include installation-level
-language observations when enabled; it is not a user-identification feature.
+Anonymous statistics (telemetry) are off unless you turn them on. They never
+identify your users.
 
 ## Security
 
-The security card groups administrator access, Plex identity linking and web
-security. **Manage administrator access** opens email/password, two-factor
-settings and Turnstile controls. Follow the displayed requirements for linking,
-replacing or removing an administrator Plex identity. Linking a media account is
-not the same as granting it administrator login.
+- **Manage administrator access**: email and password, two-factor authentication
+  and Turnstile (anti-bot check on the login page).
+- **Plex identity**: link, replace or remove the Plex account you use to sign in.
+  Linking a media account does not by itself give it administrator access.
+- Web security: cookies and proxy settings must match how VODUM is reached
+  (HTTPS behind a proxy, or plain HTTP on your local network).
 
-HTTPS sessions receive Secure cookies. Direct LAN HTTP has different cookie
-requirements; do not copy an HTTPS-only assumption into a local recovery test.
-SameSite and proxy trust must match the real deployment. See [Security](security.md)
-for trusted-header boundaries and two-factor recovery considerations.
+See [Security](security.md) for details.
 
 ## System
 
-The system group includes scheduler, maintenance/debug behavior, data retention
-and provider import options. The scheduler switch updates scheduled task state.
-Debug mode also exposes certain experimental settings, including payment-link
-controls when enabled; it is not proof that an experimental workflow is production-ready.
+The scheduler switch turns all scheduled tasks on or off. This group also holds
+maintenance and debug mode, data retention and import options. Debug mode shows
+some experimental settings (such as payment links); they are not ready for
+production use.
 
 ## API access
 
 Create, review and revoke read-only tokens for dashboards such as Homepage or
 Grafana. See [Dashboard API](api.md).
 
-## Related settings
+## Other settings screens
 
-- [Subscriptions](subscriptions.md): default duration, expiration and cleanup.
+- [Subscriptions](subscriptions.md): duration, expiration and cleanup.
 - [Communications](communications.md): SMTP, Discord, timing and channel order.
-- [User portal](user-portal.md): public URL, authentication, visible sections and support.
-- [Collections](collections/index.md): shared metadata/source keys and collection schedules.
-- [Deployment configuration](configuration.md): environment-only paths, proxy networks and timing.
+- [User portal](user-portal.md): public address, sign-in, visible sections and support.
+- [Collections](collections/index.md): API keys of the sources and schedules.
+- [Deployment configuration](configuration.md): options set in the Docker environment.

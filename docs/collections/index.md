@@ -5,6 +5,8 @@ Jellyfin libraries. Each saved configuration has a model, target libraries,
 filters, publication choices and a schedule. Models differ in their source,
 matching rules and provider capabilities; see [Models & sources](../collection-sources.md).
 
+![The Collections model catalog](../screenshots/collections.png)
+
 ## Before you start
 
 1. Add and synchronize your [media server and libraries](../servers-libraries.md).
@@ -14,11 +16,11 @@ matching rules and provider capabilities; see [Models & sources](../collection-s
 4. For acquisition, configure a compatible Sonarr/Radarr server, its saved
    request defaults and the route on each destination library.
 
-Secrets are masked when returning to the settings form. An empty key field
-preserves the stored key; the explicit reveal action is administrative. Do not
-paste credentials into a collection name, description or support report.
+API keys are hidden when you come back to the settings; leaving a key field
+empty keeps the saved key. Never paste a key into a collection name, description
+or support request.
 
-## Create and preview
+## Quick start: create a collection
 
 1. Choose a model and give the configuration a recognizable name.
 2. Select compatible movie/series libraries. A second library is available for
@@ -29,10 +31,10 @@ paste credentials into a collection name, description or support report.
 5. Run **Preview** and inspect selected titles, missing titles and planned ARR work.
 6. Run the configuration to publish or process acquisitions.
 
-Preview does not publish a provider collection or submit acquisition requests.
-An ARR-only configuration requests missing media without publishing a collection.
-Optional home visibility, ordering and priority depend on provider support;
-an unsupported option must not be interpreted as applied successfully.
+**Preview** changes nothing on your servers and sends nothing to Sonarr/Radarr.
+A configuration in "ARR only" mode requests the missing media without creating
+a collection. Home visibility, order and priority depend on what Plex or
+Jellyfin supports.
 
 ## Collection from a media list
 
@@ -48,10 +50,9 @@ List edits take effect at the next run; Preview lets you inspect them first.
 Unlike Franchise, this model publishes one selected list per library without
 requiring two locally present movies. Lists in use cannot be deleted.
 
-TMDb is still required for publication identity matching. Entries whose external
-identity cannot be resolved may be absent from a new collection; partial runs
-preserve existing members rather than removing them on incomplete information.
-IMDb display metadata in the Lists tab does not guarantee a TMDb match.
+The TMDb key is still needed to match the titles. A title VODUM cannot match may
+be missing from a new collection; a partial run keeps the titles already in the
+collection instead of removing them.
 
 ## Delete a custom list
 
@@ -99,87 +100,70 @@ sort. Media files, paths and names are never changed.
 In **Lists**, open a list and expand **Manage Franchise links** inside
 **Linked collections and libraries**. Search by collection or library name,
 then check or uncheck a configuration. Eight results are shown per page.
-Each choice applies atomically to all libraries of the configuration, including
-a movie/series pair. A running configuration cannot be changed this way.
+Each choice applies to all the libraries of the configuration, including a
+movie/series pair. A configuration cannot be changed while it is running.
 
-The Franchise editor shows only its linked lists. Add links from the Lists tab;
-new custom lists are not automatically included. Older configurations without
-an explicit selection default to VODUM lists only. Explicit saved selections
-are preserved, and removing the last link leaves an empty selection.
+The Franchise editor shows only its linked lists. Add links from the Lists tab:
+new custom lists are not added automatically. A Franchise configuration whose
+lists were never chosen uses the VODUM lists; removing its last link leaves it
+with no list.
 
 Changes apply at the next synchronization. Unlinking can retire the VODUM
 collection created for that list in that configuration; media files are retained.
 Other models with a fixed discovery source cannot use these lists. For the
 single-source **Media list** model, change the source in its collection editor.
 
-## List posters and franchise recovery
+## List posters
 
-Media thumbnails in Lists are cached on VODUM's persistent data volume, in
-`collection_posters` beside the configured database (normally
-`/appdata/collection_posters`). `VODUM_COLLECTION_POSTER_CACHE_DIR` overrides the
-location. The cache is populated on demand, reused for 30 days, and periodically
-trimmed toward 256 MiB. An older cached image remains usable during a provider
-outage. It is safe to remove this cache: it will be rebuilt as images are viewed.
-IMDb images are requested as thumbnails rather than oversized originals.
+Posters shown in **Lists** are kept in a cache on VODUM's data volume, so they
+still show during a provider outage. You can delete this cache safely: it is
+rebuilt as images are viewed.
 
-Franchise updates retain a known VODUM child's identity when its internal key
-changes, including after an unsuccessful run left an unused reservation. Remote
-ownership is still checked before publication. A same-title collection outside
-that configuration remains a collision; it is not adopted, deleted or overwritten.
-Stargate's series list is supported; a reported title collision can prevent its
-publication even when its members were identified.
+??? info "Technical details"
+    The cache is in `collection_posters` beside the database (normally
+    `/appdata/collection_posters`); `VODUM_COLLECTION_POSTER_CACHE_DIR` changes the
+    location. Images are reused for 30 days and the cache is trimmed toward 256 MiB.
+
+    When the internal key of a Franchise collection changes, VODUM keeps the same
+    collection on the server. A collection with the same title that VODUM did not
+    create is a collision: it is never adopted, deleted or overwritten, and it can
+    prevent the publication of that list.
 
 ## Jellyfin display order
 
-When any selected library uses Jellyfin, the Media order publication control is
-hidden and replaced with an explanation, including mixed Plex/Jellyfin groups.
-Jellyfin manages the displayed order; VODUM does not apply a custom source ranking
-to its collection. The review step also indicates this limitation. Selecting only
-Plex libraries makes the control available again.
-
-Existing saved source/selection order is preserved, including for the Plex target
-of a mixed group. Opening the editor does not reorder or republish an existing
-collection automatically.
+Jellyfin decides the order in which a collection is displayed. When one of the
+selected libraries is on Jellyfin, the **Media order** option is replaced by an
+explanation. With only Plex libraries, the option is available. In a mixed
+Plex/Jellyfin configuration, the Plex library keeps the saved order.
 
 ## Run, stop and resume
 
-Saved configurations can be edited, duplicated, enabled/disabled and run manually.
-Schedules depend on the global scheduler and the relevant worker being enabled.
-A run may be queued while a server is unavailable, inventory is being refreshed
-or another worker is busy. Inspect the explanation shown on the configuration.
+Saved configurations can be edited, duplicated, turned on or off and run by hand.
+Schedules need the global scheduler and the **Run collections** task to be enabled.
+A run can wait while a server is unavailable, the library inventory is refreshing
+or another collection is running: the configuration card says why.
 
-**Stop** requests a controlled stop; it does not guarantee immediate interruption
-of an external request already in flight. Large inventories and catalog acquisition
-use bounded passes and can continue from saved progress. Review the current job
-and history before submitting the same work again.
-
-The page refreshes more frequently during queued/running/stopping jobs, less often
-while idle, and refreshes when returning to the foreground.
+**Stop** asks the run to stop at the next safe point; a request already sent to a
+server finishes first. Long runs continue from where they stopped. Check the
+current run and the history before starting the same work again.
 
 ## Understand the result
 
-Open run history for per-library results, title details and ARR outcomes. A
-successful publication, missing catalog titles and pending acquisition are
-separate facts. A green configuration can still have titles awaiting download.
-Only actionable warnings, failures and absent synchronization results require
-review. A shortfall against the requested title limit, pending acquisition and
-known Jellyfin display/home limitations remain visible as information without
-turning an otherwise successful run or presentation command into a failure.
-Actual publication, source, artwork or acquisition failures still need review.
+Open the run history to see the result per library, the titles and what was
+sent to Sonarr/Radarr. A green configuration can still have titles that are not
+in your library or are waiting to be downloaded: that is normal.
 
-Older log levels and technical details are preserved. Informational historical
-warnings receive an explanation that does not call them failed publications.
-After upgrading, run synchronization again to update previously stored execution
-and presentation states.
+- **Information only**: fewer titles than the limit, downloads pending, known
+  Jellyfin display limits. The run is still a success.
+- **To review**: a failure to publish, to read the source, to set the artwork or
+  to request a download.
 
-Unknown or incomplete metadata can prevent a confident match. VODUM protects
-members it cannot safely reconcile instead of treating every unresolved title
-as absent. An existing collection owned outside the configuration is protected
-by ownership checks; a name collision is not permission to overwrite it.
+When VODUM cannot match a title with certainty, it leaves it in place rather than
+removing it. A collection that VODUM did not create is never overwritten, even
+with the same name.
 
 ## Remove a configuration
 
-Read the deletion confirmation and its provider cleanup choices before proceeding.
-The configuration, queued work and provider collections are related but distinct;
-verify the stated scope rather than assuming that deletion only hides a card.
-Back up before removing configurations used on live servers.
+The deletion window asks whether to also remove the collections created on your
+servers. Read it carefully: deleting can remove more than the card. Create a
+backup before deleting a configuration used on your servers.

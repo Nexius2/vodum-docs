@@ -95,7 +95,7 @@ views are stored in `monitoring_precomputed` and survive restarts. Results becom
 eligible for refresh after five minutes; this is a freshness target, not a
 completion deadline when the queue or database is busy.
 
-The prepared views now cover:
+The prepared views cover:
 
 - Overview, library totals and library rankings.
 - History and Users, including normalized searches, sorts and pages.
@@ -126,7 +126,7 @@ Changing filters may therefore require waiting for the next available task run.
 
 Live sessions/progress, server availability, resource percentages, current ARR
 queue/health samples, portal online counts, policy tracking state and the recent
-activity feed remain on current reads. Server historical totals now describe
+activity feed remain on current reads. Server historical totals describe
 completed playbacks; ongoing playbacks are shown separately in the live counters.
 The map combines prepared history with current session observations and keeps
 live points visible during initial historical preparation. Its live-only mode
@@ -183,7 +183,7 @@ The initial local test on 50,002 history records and three libraries measured
 rows. That measurement is for the library builder/read path, not a guarantee for
 all tabs, the browser or the Unraid deployment.
 
-Failed statistics runs now name the failed view and safe cause category in the
+Failed statistics runs name the failed view and safe cause category in the
 scheduler error, rather than only reporting a count. The detailed
 `monitoring.refresh_snapshot` operation record is also ERROR and carries the view
 key under `object_title`. `sql_budget_exceeded` means SQLite interrupted work at

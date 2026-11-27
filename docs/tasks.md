@@ -1,57 +1,53 @@
-# Tasks & background work
+# Tasks
 
-The Tasks page shows schedule, last/next run, attempts, status and error details.
-**Run now** queues work rather than guaranteeing that it starts immediately.
-Deduplication and worker leases prevent an extra copy of the same guarded work.
+VODUM does most of its work in the background: synchronizing Plex and Jellyfin,
+applying access changes, sending messages, running collections, backups and
+cleanups. The **Tasks** page shows each task with its schedule, last and next
+run, status and errors.
 
-## Worker lanes
+## Quick start
 
-| Lane / worker | Work |
+- **Run** a task now: it is added to the queue and starts as soon as possible.
+- Turn a task on or off with its switch.
+- Read the error of a failed task, then check the [Logs](logs.md).
+- The global scheduler switch (in [Settings](settings.md#system)) turns all
+  scheduled runs on or off.
+
+## Useful tasks
+
+| Task | What it does |
 | --- | --- |
-| General | Ordinary scheduled synchronization, communication and maintenance tasks |
-| Collections | Collection inventory/publication work assigned to that lane |
-| Monitoring | Live collection, queued refresh processing and stream enforcement |
-| Portal media requests | Durable movie/series request verification and ARR submission, one job at a time |
+| Plex sync / Jellyfin sync | Import users, libraries and access from your servers |
+| Apply Plex / Jellyfin access updates | Send pending access changes to the servers |
+| Check servers | Check that servers are reachable (and compliance, if profiles are assigned) |
+| Expired subscriptions manager | Apply the expiration mode of your plans |
+| Run collections | Run the scheduled collections |
+| Monitoring: collect sessions | Read current playback |
+| Stream enforcer | Apply [stream policies](policies.md) |
+| Automatic backup | Create backups |
+| Refresh library growth statistics | Measure library growth, once a day |
 
-Work in different lanes can run concurrently; each serial lane can still wait
-behind its current job. The dedicated monitoring lane avoids making live updates
-wait behind unrelated imports or campaigns. This is not unlimited provider or
-SQLite concurrency.
+## Why a task waits
 
-## New data and recurring work
+Tasks are split into several queues so that a long job does not block everything:
+general work, collections, monitoring, and portal media requests. Each queue runs
+one job at a time, so a task can wait for the current job of its queue.
 
-Library-growth measurements are refreshed daily. Usage-risk recommendation
-history refreshes every 30 minutes; merely opening a report does not persist a
-recommendation. New recurring tasks are added by startup bootstrap when required.
-Check the scheduler, task enablement and prerequisites before expecting results.
+When a task stays queued:
 
-The global scheduler switch controls scheduled execution. Feature queues are
-persistent where implemented and recover eligible stale state on restart.
-A provider refresh failure can be recorded as an error even if the last good
-snapshot remains visible; an empty successful collection is still a success.
+1. Check the global scheduler and that the task is enabled.
+2. Check which job is currently running in that queue.
+3. Check that the server is reachable and its settings are complete.
+4. Read the result and the [Logs](logs.md) before running it again.
 
-## When work stays queued
+Do not run again an addition to Sonarr/Radarr marked as *uncertain* before checking
+whether the media was already added.
 
-1. Check the global scheduler, task enablement and schedule.
-2. Check the relevant lane and currently running job.
-3. Check provider availability, configured credentials/defaults and cooldowns.
-4. Inspect the detailed result and [Logs](logs.md) before retrying.
+## Deleting expired accounts when a server is offline
 
-The optional [performance measurements](performance.md) distinguish HTTP waiting
-from supported media-job queue waiting. Restoring a backup waits for running work
-and suspends new starts until restart. Do not manually restart a provider addition
-that is already recorded as uncertain without checking its external result.
-
-## Expiration deletion and unavailable servers
-
-Before deleting expired accounts, VODUM checks the native API for every linked
-account. Connection failures, timeouts and HTTP 502/503/504 defer the deletion:
-an INFO log identifies the unreachable server and retained user. These deferrals
-alone do not fail the task. The server is checked again on the next scheduled run;
-other users on that unavailable server are deferred without repeating the failed
-request within the same run. Other reachable servers can still be processed.
-
-Local records remain until every native deletion is confirmed, including after a
-partial remote deletion. Authentication, TLS certificate and protection errors
-remain failures requiring attention. Unreachable can also mean a network or proxy
-problem; it does not prove that the server is powered off.
+Before deleting expired accounts, VODUM checks each linked account on its server.
+If a server does not answer (connection error, timeout, HTTP 502/503/504), the
+deletion is postponed to the next run and the logs name the server and the user.
+This does not make the task fail, and reachable servers are still processed.
+The VODUM user is kept until every deletion is confirmed. Authentication and
+certificate errors are still reported as failures.

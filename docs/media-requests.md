@@ -5,7 +5,9 @@ through Sonarr or Radarr, or through a Seerr instance (Overseerr or Jellyseerr).
 The administrator controls whether this section is available and which
 libraries/services can receive requests.
 
-## Configure requests
+![The Media requests page of the portal](screenshots/portal-requests.png)
+
+## Quick start
 
 1. Add a compatible Radarr server for films and/or Sonarr server for series in
    [Servers & libraries](servers-libraries.md).
@@ -16,7 +18,7 @@ libraries/services can receive requests.
    unavailable until at least one ARR has saved request defaults or one Seerr
    server exists.
 5. In the **Media request settings** card, choose **VODUM (Sonarr / Radarr)**
-   or **Seerr (Overseerr / Jellyseerr)**. VODUM remains the default after upgrade.
+   or **Seerr (Overseerr / Jellyseerr)**. VODUM is the default.
    Only the selected engine is searched and receives requests. Switching engines
    invalidates old selections and queued jobs from the previous engine before a
    new submission; it does not cancel requests already sent.
@@ -64,7 +66,7 @@ when Seerr tracks one, for the 4K copy. Members then choose per request:
 
 - **4K.** When the member's Seerr user holds the *Request 4K* permission (or
   its movie/series variant), the card offers a 4K checkbox preset to the
-  server's 4K flag. Without that permission the server flag applies as before;
+  server's 4K flag. Without that permission the server's 4K flag applies;
   a hidden or manually changed field cannot bypass the permission check, which
   is repeated when the request is submitted.
 - **Seasons.** Requesting a series opens a season picker read from Seerr.
@@ -137,35 +139,32 @@ availability, saved defaults, library routing, the user's current access and
 can affect processing. Never publish API keys or provider URLs in user-facing
 support messages.
 
-### Unavailable servers and destination failover
+??? info "Technical details: unavailable servers and destination failover"
+    VODUM checks every registered compatible ARR and media library for duplicates.
+    A confirmed existing title still returns present/pending without posting another
+    addition. A failed check on an unavailable instance is logged as WARNING and
+    skipped, whether that instance is unrelated or linked as a secondary route.
+    An unavailable Plex/Jellyfin library does not prevent submitting
+    a request to a reachable ARR. A title present only on an unavailable instance
+    cannot be detected by that check.
 
-VODUM checks every registered compatible ARR and media library for duplicates.
-A confirmed existing title still returns present/pending without posting another
-addition. A failed check on an unavailable instance is logged as WARNING and
-skipped, whether that instance is unrelated or linked as a secondary route.
-The selected Plex/Jellyfin library being unavailable no longer prevents submitting
-a request to a reachable ARR. A title present only on an unavailable instance
-cannot be detected by that check.
+    Destination selection preserves library preferences, ARR priorities and media
+    criteria. If the highest-priority eligible ARR fails its inventory check, VODUM
+    tries the next reachable eligible destination. If it passes that check but its
+    quality-profile/root-folder API reads fail, VODUM may also try the next destination
+    before submission. Invalid saved defaults remain a configuration error, rather
+    than silently overriding the administrator's configuration.
 
-Destination selection preserves library preferences, ARR priorities and media
-criteria. If the highest-priority eligible ARR fails its inventory check, VODUM
-tries the next reachable eligible destination. If it passes that check but its
-quality-profile/root-folder API reads fail, VODUM may also try the next destination
-before submission. Invalid saved defaults remain a configuration error, rather
-than silently overriding the administrator's configuration.
+    The account/library permissions are checked before submission. Once an addition
+    POST has started, its failure or uncertain response is never replayed on another
+    instance: the first instance may already have accepted it. Only pre-submission
+    read failures permit failover. If no eligible destination is available, the portal
+    reports `portal_requests_no_arr_available`. Previous result keys and historical
+    records are preserved.
 
-The account/library permissions are checked before submission. Once an addition
-POST has started, its failure or uncertain response is never replayed on another
-instance: the first instance may already have accepted it. Only pre-submission
-read failures permit failover. If no eligible destination is available, the portal
-reports `portal_requests_no_arr_available`. Previous result keys and historical
-records are preserved.
-
-A green status test and an inventory request such as `GET /api/v3/series` are
-separate operations. Check `Media request API connection failure` / `Media request
-API failure` warnings and the destination/skip messages for the relevant server
-IDs. Errors are reserved for an unavailable final destination or failed addition.
-**Download logs** exports all retained levels with anonymization, independently
-of the selected UI filter. Earlier builds could block a request on any registered
-ARR failure and logged `ARR duplicate verification blocked`; this policy was
-replaced on 2026-11-22 with skip-and-continue behavior.
+    A green status test and an inventory request such as `GET /api/v3/series` are
+    separate operations. Check `Media request API connection failure` / `Media request
+    API failure` warnings and the destination/skip messages for the relevant server
+    IDs. Errors are reserved for an unavailable final destination or failed addition.
+    **Download logs** exports all retained levels with anonymization, independently
+    of the selected UI filter.

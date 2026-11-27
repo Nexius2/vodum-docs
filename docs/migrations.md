@@ -1,39 +1,36 @@
 # Migrations
 
-Migrations move users and selected access between supported source and
-destination servers through a controlled campaign.
+A migration moves users and their library access from one server to another,
+for example from Plex to Jellyfin, step by step and with a report.
 
-The menu and migration endpoints are available only when the configured servers
-contain at least one eligible pair: Plex and Jellyfin, two distinct Jellyfin
-servers, or two Plex servers with identified, different owner accounts. Two
-Plex servers belonging to the same account already share that account's users
-and do not enable migrations. Unknown Plex owners do not count as different:
-synchronize the servers first. ARR connections do not count as media servers.
+## When the menu is available
 
-This menu check reads local configuration without contacting providers. A
-temporary outage does not hide an otherwise eligible configuration, but both
-servers must be online for pair analysis and execution. Direct URLs cannot
-bypass the configuration check. Pair eligibility is also rechecked when a
-queued migration user is processed. Existing campaigns and reports are retained
-in the database even if the workspace becomes unavailable.
+**Migrations** appears when you have at least one possible pair of servers:
 
-## Safe workflow
+- a Plex server and a Jellyfin server;
+- two different Jellyfin servers;
+- two Plex servers owned by **different** Plex accounts (two servers of the same
+  account already share their users). Synchronize them first so VODUM knows their owner.
 
-1. Create a draft and choose source/destination servers.
-2. Run analysis and resolve blockers or manual mappings.
-3. Review the generated, secret-free plan.
-4. Start the campaign and monitor per-user phases.
-5. Pause, resume or retry failed users when necessary.
-6. Validate invitations before removing source access.
-7. Export the report for audit.
+Sonarr, Radarr and Seerr do not count. Both servers must be online to analyze
+and run a migration. Past migrations and reports are kept even if the menu disappears.
 
-Campaigns are destination-locked to prevent conflicting concurrent work. Plex
-invitation checks are retried and normalized. Source access is removed only
-after validation and is stored in snapshots so it can be restored.
+## Quick start
 
-!!! danger
-    Test on a small cohort first. Large-instance Plex/Jellyfin campaigns and
-    destructive automation still require validation against real servers.
+1. Create a draft and choose the source and destination servers.
+2. Run the analysis, then fix what blocks and match users by hand where needed.
+3. Review the plan.
+4. Start the migration and follow each user's progress.
+5. Pause, resume or retry failed users if needed.
+6. Check that invitations were accepted before removing access on the source.
+7. Export the report.
 
-Current rollback restores captured source access. A destination-only rollback
-that removes only campaign-added access remains future work.
+!!! danger "Test first"
+    Start with a few users. Large migrations and automatic removals still need
+    to be validated on real servers.
+
+## Safety
+
+Only one migration can target a destination server at a time. Access on the
+source server is only removed after validation, and VODUM keeps a copy so it can
+be given back. Undoing only what was added on the destination is not available yet.

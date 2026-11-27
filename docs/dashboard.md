@@ -1,35 +1,30 @@
 # Dashboard
 
-The dashboard summarizes users by status, configured servers, collections,
-subscriptions, current playback, scheduled work and recent operational logs.
-Cards link to the corresponding administration section.
+The dashboard is the home page of administration. It summarizes your users by
+status, your servers, collections, subscriptions, current playback, upcoming
+tasks and the latest logs. Each card opens the matching section.
 
-## Collections at a glance
+![The administration dashboard](screenshots/dashboard.png)
 
-The collection card appears when at least one configuration exists. It counts
-configurations once, rather than counting individual target libraries:
+## Collections card
 
-- **Successful**: every selected library has a successful last synchronization.
-- **To review**: at least one warning, failure or absent result needs attention.
+This card appears once you have at least one collection. Each collection is
+counted once, whatever the number of libraries:
 
-Missing catalog titles or pending ARR acquisition can coexist with a successful
-synchronization. Open [Collections](collections/index.md) for the per-library result
-and acquisition details. If a historical result was already purged before the
-persisted summary existed, a new synchronization supplies the next result.
+- **Successful**: the last run succeeded on every selected library.
+- **To review**: at least one library has a warning, a failure or no result yet.
 
-## Progressive loading
+A successful collection can still have titles missing from your libraries or
+waiting to be downloaded by Sonarr/Radarr. Open [Collections](collections/index.md)
+for the details per library.
 
-Historical usage risk, subscription summaries, server peaks and task information
-can load after the initial document. The last known server state can be visible
-before its historical figures. Current playback and cached artwork have their
-own refresh paths. A loading or unavailable widget does not mean its count is zero.
+## Loading
 
-## Mobile navigation
+Some cards (usage history, subscriptions, server peaks, tasks) appear a moment
+after the page. A card that is still loading does not mean zero.
 
-On phones, the bottom bar provides Dashboard, Users, Monitoring and Servers,
-with a complete menu for other sections. User lists become readable cards,
-controls have larger touch targets, and standard tables become labeled cards.
-This includes libraries, monitoring users/libraries and My collections. Sort links
-remain in a horizontal strip; menus and collection actions stay in each card.
-Refreshing rows keeps the card layout. Complex matrices retain horizontal scrolling.
-On desktop the sidebar remains the main navigation and tables remain tabular.
+## On a phone
+
+The bottom bar gives quick access to Dashboard, Users, Monitoring and Servers,
+with a full menu for the other sections. Lists and tables become cards that are
+easier to read and tap. Large tables keep a horizontal scroll.

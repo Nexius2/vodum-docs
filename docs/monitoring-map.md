@@ -1,30 +1,27 @@
-# User map
+# Location map
 
-Open **Monitoring → Location** to explore playback locations associated with
-stream IPs. The map is an administrator view; it is not a list of precise user
-addresses and is not exposed as the portal's personal monitoring page.
+Open **Monitoring → Location** to see on a map where playback comes from, based
+on the IP address of each stream. Only administrators see this map.
 
-## Current and recent activity
+## Live and recent playback
 
-Switch between recent known playback and live-only activity. Filter by server
-or country, select active playback where offered, and enable the heatmap to
-inspect concentration. Live state follows saved monitoring sessions and their
-refresh window; it is not a direct continuous probe of a client device.
+Switch between recent playback and live playback only. Filter by server or
+country, select a stream where available, and turn on the heatmap to see where
+activity concentrates. The map follows the sessions VODUM collects; it does not
+track devices continuously.
 
-## Historical playback
+## A past period
 
-Choose a period of **1 day, 7 days or 30 days** and use the timeline to inspect
-a point within that interval. Playback controls advance the selected instant.
-The live switch is disabled while a historical period is selected. Return to
-the current view to resume live filtering and automatic refresh.
+Choose **1 day**, **7 days** or **30 days**, then use the timeline to look at a
+moment in that period; the play button moves through time. The live switch is
+off while a period is selected; return to the current view to get live updates back.
 
-## Interpreting a location
+## Reading a location
 
-IP-based geolocation is approximate. VPNs, proxies, mobile networks and shared
-connections can place multiple people at the same point or move a single person
-between locations. Private/local addresses cannot establish a public geographic
-location. Missing coordinates should not be treated as inactivity or proof of
-account sharing.
+A location from an IP address is approximate. VPNs, proxies, mobile networks and
+shared connections can put several people at the same place, or move one person
+between places. Local network addresses have no location. A missing location
+does not mean the user is inactive.
 
-Use the map together with session details and [stream policies](policies.md),
-not as independent evidence for blocking a user.
+Use the map together with the session details and your [stream policies](policies.md),
+never as the only reason to block a user.

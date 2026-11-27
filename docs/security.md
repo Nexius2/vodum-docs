@@ -23,9 +23,9 @@ when trust is enabled in the interface rather than through `VODUM_TRUST_PROXY`.
 Do not configure Waitress with `trusted_proxy=*`: rewriting the peer address
 before this middleware runs would undermine its network check.
 
-After upgrading the server code, restart VODUM. Verify through the HTTPS proxy
+After changing these settings, restart VODUM. Then check through the HTTPS proxy
 that session cookies carry `Secure`, HSTS is present and the client IP is resolved
-correctly. Direct HTTP LAN requests retain their existing HTTP cookie behaviour.
+correctly. Direct HTTP access on your local network keeps plain HTTP cookies.
 
 
 ### Public user portal checklist

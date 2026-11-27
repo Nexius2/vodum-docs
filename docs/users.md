@@ -1,50 +1,58 @@
 # Users
 
-VODUM separates a logical user from provider accounts. One VODUM user can link
-multiple Plex or Jellyfin accounts across several servers. Subscription state
-belongs to the logical user; library access belongs to its provider accounts.
+A VODUM user is one person. That person can have several media accounts, on
+Plex or Jellyfin, across several servers. The subscription belongs to the
+person; library access belongs to each media account.
 
-## Find and create users
+![The Users list (names and emails blurred)](screenshots/users.png)
 
-Search, filter by status, choose a page size and sort by name, email, status,
-subscription, expiration or access counters. Search also considers profile fields
-and linked media usernames. Sort direction and status choices can be remembered;
-search text is not kept as a persistent preference.
+## Quick start
 
-Use **Create user** to provide contact information, the intended subscription
-and provider/library choices. Provider work and notification delivery can finish
-separately: inspect the result instead of assuming that creating a local record
-means every external invitation has been delivered.
+1. Open **Users** and search by name, email or media username.
+2. Click a user to open their page: contact details, subscription, media
+   accounts and library access, notifications and history.
+3. To add someone, click **Create user**, fill in the contact details, choose a
+   plan and the servers and libraries to share.
 
-On mobile, each user is a card with contact details, status, subscription,
-expiration and access counts. The sort controls and filters remain available.
+## Find users
 
-## User detail
+Filter by status, choose how many users per page and sort by name, email, status,
+subscription, expiration or number of accesses. Your sort order and status filter
+can be remembered; the search text is not. On a phone, each user is shown as a card.
 
-The detail page groups general information, access, media options, monitoring
-and notification history. Depending on the linked providers, it supports:
+## Create a user
 
-- contact information, phone number, renewal and expiration;
-- subscription assignment and permitted per-user stream-limit overrides;
-- linked provider accounts and library access;
-- notification preferences and email/Discord history;
-- Plex sharing options and supported Jellyfin profile/password changes;
-- referral information and previews for identity merges.
+**Create user** saves the person in VODUM, then sends the invitations to Plex or
+Jellyfin and the welcome notification. These steps finish separately: check the
+result on the user's page rather than assuming that every invitation was delivered.
 
-Access changes record intent and are applied through provider jobs where that
-workflow is queued. A pending operation is not confirmed provider state. Consult
-[Tasks](tasks.md), synchronization and logs before repeating an action.
+## User page
 
-## Protected accounts and merges
+Depending on the linked servers, the user page lets you:
 
-Plex owners and Jellyfin administrators display their protected role in place
-of normal subscription editing. Owners cannot be deleted. Jellyfin administrators
-must first lose their native administrator role before ordinary deletion.
+- edit contact details, phone number, renewal and expiration;
+- change the plan and, where allowed, the stream limit of this user;
+- see the linked media accounts and change library access;
+- set notification preferences and read the email/Discord history;
+- change Plex sharing options, or the Jellyfin profile and password;
+- see referral information and merge two users.
 
-Review the merge preview carefully: select the intended canonical user and
-inspect transferred identities and access. Names/emails alone do not prove that
-two provider subjects belong to one person. Portal-enabled accounts and identity
-conflicts can impose additional restrictions; resolve a blocked merge explicitly.
+Access changes are sent to Plex or Jellyfin by a background task. Until it has
+run, the change is *pending*. If nothing seems to happen, check [Tasks](tasks.md)
+and [Logs](logs.md) before clicking again.
 
-See [Referrals & invitations](referrals.md) for the separate referral tabs and
-[User portal](user-portal.md) for account activation and personal access.
+## Protected accounts
+
+The Plex server owner and Jellyfin administrators are marked as protected: their
+subscription cannot be edited and the owner cannot be deleted. A Jellyfin
+administrator must lose that role in Jellyfin before it can be deleted.
+
+## Merge two users
+
+When the same person appears twice, use the merge preview on the user page:
+choose which user to keep and check the media accounts and access that will move.
+A matching name or email is not enough to be sure it is the same person. Some
+merges are blocked (for example by a portal account or a media account conflict); the
+preview explains why.
+
+See also [Referrals & invitations](referrals.md) and the [user portal](user-portal.md).

@@ -1,18 +1,16 @@
 # Logs
 
-The Logs page provides paginated operational events, level filters, search and
-an anonymized text export. Event messages and multiline exceptions are displayed
-directly, without a generic explanation or a details panel to open. Line breaks
-are preserved and long lines wrap; continuation lines remain part of their event.
+The **Logs** page lists what VODUM did and the errors it met.
 
-Level counters cover the retained history, not just the visible page. Unfiltered
-paging uses an index and reads only the requested event page. Text search may
-need broader analysis. Rotation/purge invalidates affected cached analysis;
-unchanged archives can be reused within the bounded cache.
+- Filter by level (info, warning, error…) or search for a word, a task or a server.
+- Counters per level cover the whole kept history, not only the visible page.
+- Multi-line errors are shown in full in their event.
+- **Download logs** exports an anonymized text file to attach to a support request.
 
-Recent dashboard logs are a short operational sample. For a pending action,
-check its task/job or delivery history as well as the log timestamp and source.
-For latency, see [Performance](performance.md) and its route-timing report.
+The dashboard only shows the latest events. For an action that seems stuck, also
+check the task in [Tasks](tasks.md) or the message in the delivery history. For
+slow pages, see [Performance](performance.md).
 
-Anonymization reduces exposure but does not make every support capture harmless.
-Review exports and keep logs, backups and authentication-related details private.
+!!! warning "Before sharing logs"
+    Anonymization removes most personal data, but read the file before posting
+    it publicly. Never share backups or authentication details.

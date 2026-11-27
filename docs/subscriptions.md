@@ -1,65 +1,66 @@
 # Subscriptions & gifts
 
-Subscription templates define a plan name, duration, stream allowance and other
-defaults. Templates can be enabled/disabled, duplicated, restored and assigned
-to individual users or users from a server. Review the current user snapshot
-and any override before assuming a later template edit changes every user.
+A plan (subscription template) sets a duration, a number of streams and other
+defaults. Each user gets a plan, with an expiration date. The **Subscriptions**
+page has five tabs: **Gifts**, **Plans**, **Assignments**, **Policies** and **Settings**.
 
-The bundled **base sub**, **Family sub**, **Plus sub** and **Lifetime sub** plans
-have no subscription amount filled in. An empty amount remains empty when
-editing or duplicating a plan; an explicitly entered zero is still preserved.
-Initial setup and **Restore default templates** use the same catalog.
+![The Plans tab of Subscriptions](screenshots/subscriptions.png)
 
-**Lifetime sub** uses the lifetime option (no expiration), starts disabled and
-hidden from the member portal, and has no preset stream policies. Review its
-limits and enable it before assigning it. It is a bundled example, not the
-automatically assigned default plan.
+## Quick start
 
-Existing plan values, customizations and user assignments are not overwritten
-on upgrade. On an existing installation, use **Restore default templates** to
-add the missing lifetime example. Restore inserts only missing plan names; it
-does not clear amounts on plans that already exist. Deleted examples do not
-reappear automatically at startup.
+1. In **Plans**, review the bundled plans or create your own (name, duration,
+   streams, optional price).
+2. In **Assignments**, give a plan to a user, or to all users of a server.
+3. In **Settings**, choose what happens when a subscription expires (see below).
+4. Optionally, add [stream policies](policies.md) in **Policies**.
+
+## Plans
+
+Plans can be enabled or disabled, duplicated and restored. Editing a plan later
+does not change every user automatically: check the user's current values and
+any personal override.
+
+VODUM includes four example plans: **base sub**, **Family sub**, **Plus sub** and
+**Lifetime sub**. They have no price filled in. **Lifetime sub** never expires,
+starts disabled and hidden from the portal, and has no stream policy: review its
+limits and enable it before using it.
+
+**Restore default templates** adds back the example plans that are missing. It
+never changes plans that already exist, and your edits and assignments are kept
+on upgrade.
 
 ## Start and expiration
 
-Expiration can start immediately or on first playback. First-playback activation
-avoids consuming subscription time while an invitation is still unused.
+A subscription can start right away or at the user's first playback, so that an
+invitation that is never used does not consume time.
 
-| Mode | Effect |
+| Mode | What happens at expiration |
 | --- | --- |
-| None | Track status without automatic access enforcement |
-| Warn only | Notify and apply the system expiration stream policy while keeping library shares |
-| Warn then disable | Warn during the configured grace period, then remove access |
-| Disable | Queue access removal when expiration is reached |
+| None | The status is tracked, nothing else happens |
+| Warn only | The user is notified and a system stream policy applies; library shares are kept |
+| Warn then disable | The user is warned during the grace period, then access is removed |
+| Disable | Access is removed when the subscription expires |
 
-Renewal removes the system expiration policy and queues supported provider access
-synchronization. Protected Plex owners and Jellyfin administrators are excluded
-from normal subscription editing. Review queued work after bulk assignments.
+Renewing a subscription removes the expiration policy and gives access back.
+The Plex owner and Jellyfin administrators are never affected. After a bulk
+assignment, check [Tasks](tasks.md) to see the access changes being applied.
 
 ## Gifts
 
-Subscription gifts grant configured days to a selected user, users from a server
-or the eligible global selection. Review the target scope, duration and history
-before submitting a gift; it changes subscription dates rather than recording
-an external payment.
+A gift adds days to the subscription of one user, all users of a server, or all
+eligible users. Check the target, the number of days and the history before
+confirming. A gift changes subscription dates; it does not record a payment.
 
-History refreshes every 30 seconds while the page is in the foreground, resumes
-when returning to it and refreshes after submission. A slow history read times
-out in the browser after 10 seconds. An unchanged response or a temporary failure
-keeps the last displayed history instead of replacing it with an empty list.
+The gift history refreshes by itself every 30 seconds while the page is open.
 
-## Portal renewal information
+## Renewal information in the portal
 
-The portal displays the user's current plan, dates and effective limits, plus
-available plan/renewal information allowed by configuration. On mobile, the main
-renewal action opens the configured information near the bottom of the screen.
+The portal shows each user their plan, dates and limits, and the renewal
+information you allow. You can add an HTTPS renewal link to an external page.
 
-Configured HTTPS renewal links can send users to an external destination.
-Experimental payment-link settings are exposed in debug mode when enabled and
-can describe PayPal.Me, Wero, bank transfer or custom instructions, with plan
-scope and references. Displaying a link or copying payment details is not itself
-proof of payment and does not promise an automatic renewal. Verify the enabled
-workflow and actual payment before changing expiration.
+In debug mode, experimental payment-link settings can describe PayPal.Me, Wero,
+a bank transfer or your own instructions. Showing a payment link does not prove
+that a payment was made and does not renew anything automatically: check the
+payment before changing the expiration date.
 
 For rewards and invited friends, see [Referrals & invitations](referrals.md).

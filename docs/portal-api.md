@@ -1,7 +1,8 @@
-# User portal API
+# Portal API
 
-The first public-facing API is intentionally read-only and session-authenticated.
-It is not an anonymous API and does not issue permanent API keys.
+The portal API is for developers. It is read-only and uses the portal session
+of the signed-in user: there is no anonymous access and no permanent API key.
+For dashboards such as Homepage or Grafana, use the [Dashboard API](api.md) instead.
 
 `GET /api/portal/v1/me` returns only the authenticated portal user's profile,
 subscription summary and media access. The server derives the user identifier

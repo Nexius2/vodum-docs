@@ -1,42 +1,43 @@
 # Referrals & invitations
 
-Referral rewards, portal account invitations and invitations to a media server
-are related workflows, but they do not mean the same thing.
+Three different things are called "invitation" in VODUM. This page explains
+each of them.
 
-## Referral administration
-
-Open **Users → Referrals** to review referrer/referred pairs, qualification dates,
-status and reward-day snapshots. Filter the list and switch between active,
-archived or all records. Bulk archive/restore acts on the selected records.
-
-In **Referral settings**, configure whether the feature and rewards are enabled,
-qualification/reward periods, eligible statuses, automatic expiry/archive behavior
-and supported notifications. A pending referral is not an earned reward. Inspect
-the qualification and reward state before adjusting a subscription manually.
-
-## User invitations from the portal
-
-When enabled in portal settings and the subscription section is available,
-an active user can invite a friend from their subscription page. The server
-builds the invitation from the inviter's current subscription snapshot and
-eligible linked provider access. Browser fields cannot select arbitrary servers,
-privileges or a different referrer.
-
-The workflow validates the email, prevents an already-known address from creating
-a duplicate account, records the referral relationship and attempts provider
-provisioning/delivery. Protected or unusable provider identities are not copied
-as arbitrary administrator access. A partial provider or email failure is reported
-as partial success and requires administrator review.
-
-## Distinguish the invitation states
-
-| Invitation | Purpose | What to verify |
+| Invitation | What it is for | Where to check the result |
 | --- | --- | --- |
-| Portal activation | Activate a user's own portal account | Activation link, account state and recovery settings |
-| Plex/Jellyfin provisioning | Establish media-server access | Provider result, accepted invitation and library grants |
-| Referral invitation | Create a referred user from allowed inviter settings | Qualification/reward state and provisioning result |
+| Portal activation | The user activates their own [portal](user-portal.md) account | Activation link and account state |
+| Plex/Jellyfin invitation | Gives the user access to your media server | Accepted invitation and library access on the user page |
+| Referral invitation | An existing user invites a friend, who may earn them a reward | **Users → Referrals** |
 
-A sent email is not proof that a media-server invitation was accepted, and a
-qualified referral is not proof that an unrelated payment was received.
-See [Subscriptions](subscriptions.md), [Communications](communications.md) and
-[User portal](user-portal.md) for the remaining steps.
+## Quick start: referrals
+
+1. Open **Users → Referrals**, then **Referral settings**.
+2. Turn referrals and rewards on, set the qualification and reward periods, and
+   which statuses can take part.
+3. If you want users to invite friends themselves, enable invitations in the
+   portal settings.
+4. Follow referrals in **Users → Referrals**.
+
+## Follow referrals
+
+The list shows who invited whom, the qualification date, the status and the
+reward days. Filter it, show active, archived or all referrals, and archive or
+restore several at once. A pending referral has not earned its reward yet: check
+its state before changing a subscription by hand.
+
+## Invitations from the portal
+
+When enabled, an active user can invite a friend from their subscription page.
+The friend gets the same plan and the same servers as the person who invited
+them; the user cannot choose other servers or rights. VODUM checks the email,
+refuses an address that already exists, records the referral and sends the
+invitations.
+
+If part of it fails (email, or invitation on a server), VODUM reports a partial
+success: check the new user's page.
+
+!!! note "Good to know"
+    A sent email does not mean the media-server invitation was accepted, and a
+    qualified referral does not mean a payment was received.
+
+See also [Subscriptions](subscriptions.md) and [Communications](communications.md).

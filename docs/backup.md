@@ -1,40 +1,49 @@
-# Backup & Import
+# Backup & import
+
+## Quick start
+
+1. Open **Backup** and create a **full backup** (ZIP).
+2. Download it and keep it somewhere safe: it contains your encryption key.
+3. Check that automatic backups are enabled in [Tasks](tasks.md).
 
 ## Backup types
 
-- **Full ZIP** — SQLite database, attachments and encryption key. Self-contained
-  and highly sensitive.
-- **Raw DB/SQLite** — database only. Preserve `vodum.encryption_key` separately.
+- **Full ZIP**: database, attachments and encryption key. It is enough on its
+  own to restore VODUM, and it is very sensitive: keep it private.
+- **Database only (SQLite)**: just the database. You also need to keep the
+  `vodum.encryption_key` file, otherwise saved passwords and tokens cannot be read.
 
-Automatic backup and cleanup tasks enforce configured age and file-count
-retention. Database integrity diagnostics are visible on the page.
+Automatic backups and their cleanup follow the age and number limits you set.
+The page also shows the database integrity check.
 
-Portal accounts, identities, sessions, tokens and audit events live in the main
-database and are therefore included in every full backup and restored atomically
-with it. A personal-data erasure affects the live database and future backups;
-older backups may still contain the erased data until normal backup retention
-deletes them. Restoring such a backup restores that historical state, so operators
-must reapply any erasure request after a rollback when legally required.
+Portal accounts, sessions and their history are in the database, so every full
+backup contains them.
 
 ## Restore
 
-Select an existing backup or upload `.zip`, `.db` or `.sqlite`. VODUM validates
-SQLite integrity, required tables, ZIP paths, member count and extracted size.
-Restore enters maintenance mode, waits for work already running in the task
-lanes to finish and suspends new starts. It replaces data safely and exits the
-process so the container can restart. New work remains suspended until restart.
+Choose an existing backup, or upload a `.zip`, `.db` or `.sqlite` file. VODUM
+checks the file, waits for running tasks to finish, replaces the data, then
+stops so that the container restarts. Tasks stay paused until the restart.
 
-Pending portal media requests from the restored database are closed to avoid
-replaying an ARR addition that may already have happened. Check the actual
-provider state before submitting a request again. Historical subscription,
-portal and collection data reflect the restored point in time.
+After a restore:
 
-When an encryption key is supplied through the environment, it must match the
-key contained in a full backup. Never restore an untrusted archive.
+- the data is back to the date of the backup (subscriptions, portal, collections…);
+- media requests that were pending in the backup are closed, so that a title is
+  not added twice: check Sonarr/Radarr before requesting it again;
+- if the encryption key is set in the environment, it must match the one in
+  the backup.
+
+Never restore an archive from an untrusted source.
+
+!!! note "Personal data"
+    If you erased a user's personal data, older backups may still contain it
+    until they are deleted. If you restore such a backup, erase that data again.
 
 ## Tautulli import
 
-Upload a Tautulli SQLite database, select the destination Plex server and choose
-how unknown users/libraries are handled. Imports are queued, deduplicated and
-cleaned after processing. The direct CLI supports `--summary-only` for a single
-machine-readable JSON result.
+Upload a Tautulli database, choose the destination Plex server and what to do
+with unknown users and libraries. The import runs in the background and its
+temporary files are cleaned up afterwards.
+
+??? info "Technical details"
+    The command-line import supports `--summary-only` to print a single JSON result.

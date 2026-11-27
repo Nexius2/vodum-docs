@@ -2,61 +2,83 @@
 
 ## First checks
 
-1. Open **Tasks** and identify queued/running/error work.
-2. Open **Logs**, filter by source and download anonymized logs if needed.
-3. Check `docker compose logs vodum` for entrypoint/startup errors.
-4. Confirm database, logs, backups and encryption key are persistent.
+1. Open **Tasks**: look for tasks in error or waiting for a long time.
+2. Open **Logs**: filter by level or search for the feature, and download the
+   anonymized logs if you need help.
+3. If VODUM does not start, read `docker compose logs vodum`.
+4. Check that the database, logs, backups and encryption key are on persistent storage.
 
-## Common symptoms
+## Common problems
 
-**Server offline:** verify URL from inside Docker, token/API key, TLS and redirects.
+**A server is shown offline.** Check its URL from inside the container (not only
+from your browser), its token or API key, and any HTTPS certificate or redirect.
+After a failed check, VODUM tries the server again after 5 minutes.
 
-**Access unchanged:** inspect provider jobs, run the relevant worker and then
-synchronize the provider to confirm final state.
+**A library access change is not applied.** Access changes are sent to Plex or
+Jellyfin by the **Apply Plex access updates** and **Apply Jellyfin access updates**
+tasks. In **Tasks**, check that they are enabled and not in error, click **Run**,
+then run **Plex sync** or **Jellyfin sync** to confirm the result.
 
-**Messages not sent:** test channel configuration, inspect Communications
-history and verify recipient email/Discord identity.
+**Messages are not sent.** Send a test from **Communications**, check the delivery
+history, and check the user's email address or Discord account.
 
-**Now Playing delayed:** inspect the task queue and monitoring refresh tasks. A
-bounded stale fallback is expected while the sequential queue is busy.
+**Now Playing is late.** Check the **Monitoring: collect sessions** task. While
+VODUM is busy, it can show the previous snapshot for a short time.
 
-**A poster is missing in Now Playing:** search the logs for `Artwork fetch
-failed`. `plex_request_queue_busy` means Plex was busy with background work for
-the whole wait; an `http_status` value is Plex's own answer for that image. The
-poster is retried on the next refresh.
+**A poster is missing in Now Playing.** Search the logs for `Artwork fetch failed`.
+`plex_request_queue_busy` means Plex was busy the whole time; an `http_status`
+value is Plex's own answer for that image. The poster is retried at the next refresh.
 
-**A server stays unavailable:** after a failed poll, VODUM retries the server
-once its 5-minute cooldown ends. If it stays unavailable, check its URL and
-token from inside the container.
+**Dashboard API errors.** `401`: the token is missing, unknown or revoked.
+`403`: the token lacks that access, or your address is blocked by the IP filter.
+`429`: more than 60 calls per minute. See [Dashboard API](api.md#errors).
 
-**Dashboard API errors:** `401` means a missing, unknown or revoked token,
-`403` a missing access (or an address blocked by the IP filter), `429` the
-60-calls-per-minute limit. See [Dashboard API](api.md#errors).
-
-**Statistics task error `sql_budget_exceeded`:** a statistics view needed more
-than the 90-second budget on its own. The previous figures stay visible. See
+**Statistics task error `sql_budget_exceeded`.** A statistics view needed more
+than its 90-second budget. The previous figures stay visible. See
 [Performance](performance.md#persisted-historical-monitoring-statistics).
 
-**Restore fails:** verify archive format, encryption-key compatibility, free
-space and ZIP limits. Keep the original backup unchanged.
+**A restore fails.** Check the archive format, that the encryption key matches,
+the free disk space and the ZIP size limits. Keep the original backup unchanged.
 
-**Locked out:** use the documented password reset marker from the host and
-restart the container; never expose the marker path publicly.
+## Locked out of administration
 
-## Slow navigation or a loading section
+If you lost the administrator password or your two-factor device (the login
+page also shows this command):
 
-Use the [performance guide](performance.md) to separate Flask work, SQLite lock
-wait, HTTP worker wait and provider calls. The monitoring overview and Plex
-suggestions intentionally load some sections after the first document. Inspect
-the section result or retry it before interpreting it as an empty dataset.
+1. On the host, create a file named `password.reset` in the VODUM data folder
+   (the folder mounted as `/appdata`) containing the word `RECOVER`:
 
-For queued requests, inspect [media request results](media-requests.md) and the
-appropriate [worker lane](tasks.md). Do not replay an uncertain ARR addition
-without verifying whether the media was already added.
+    ```bash
+    echo "RECOVER" > /path/to/vodum-appdata/password.reset
+    ```
 
-## Missing growth or collection status
+2. Restart the container.
+3. Open VODUM and create the administrator email and password again.
+   A Plex or Jellyfin sign-in linked to the administrator is not removed.
 
-[Library growth](library-growth.md) needs a completed measurement task and can
-retain an older snapshot after failure. A collection needs a recorded per-library
-synchronization result; absent history is not a successful run. Check the timestamp,
-configuration and [collection history](collections/index.md#understand-the-result).
+At startup VODUM clears the administrator email, password and two-factor
+setting, then deletes the file, so the reset happens only once. The rest of the
+data is kept. A file with any other content is ignored. The file name and the
+word can be changed with `VODUM_RESET_FILE` and `VODUM_RESET_MAGIC`
+(see [Deployment configuration](configuration.md)). Never make this folder
+reachable from the internet.
+
+## A page is slow or a section keeps loading
+
+Some sections (Monitoring overview, Plex server suggestions…) load after the rest
+of the page. A section that is still loading does not mean the data is empty:
+wait, or reload the section. If pages stay slow, the [Performance](performance.md)
+guide explains how to measure where the time goes.
+
+## A media request does not complete
+
+Open the request result in the portal, then check the Sonarr/Radarr or Seerr
+server and its settings in [Media requests](media-requests.md#if-a-request-does-not-complete).
+Do not submit the same request again before checking whether the media was
+already added.
+
+## Library growth or collection status is missing
+
+[Library growth](library-growth.md) needs at least two daily scans before showing
+figures. A collection shows a result only after it has run on each library; no
+history does not mean success. See [Collections](collections/index.md#understand-the-result).

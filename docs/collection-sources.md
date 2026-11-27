@@ -1,8 +1,8 @@
-# Collection models & sources
+# Collections: models & sources
 
-Choose a model based on the collection you want to maintain, then use Preview
-against the selected library. Source rankings describe an external catalog;
-published membership also depends on local inventory, matching and filters.
+A model decides where the titles of a collection come from. Choose the model
+that matches the collection you want, then use **Preview** on your library: only
+titles that are in your library (and match the filters) end up in the collection.
 
 | Family | Models / source | Main choices |
 | --- | --- | --- |
@@ -16,24 +16,20 @@ published membership also depends on local inventory, matching and filters.
 | Geography and series of films | Top country, Continents, Franchises | Origin/region or franchise grouping |
 | People / editorial discovery | Memoria, Spotlight, Hidden gems | Model-specific people, discovery and publication rules |
 
-The editor is authoritative for which source, filters and media types are
-available together. A movie-only model cannot be applied to a series library.
+The editor only offers the sources, filters and media types that work together.
+A film-only model cannot be used on a series library.
 
 ## Shared and additional keys
 
-TMDb supplies metadata and identity resolution used across the workspace.
-Configure its shared key in Collections settings even if the selected ranking
-comes from another source. MyAnimeList additionally requires its Client ID.
-AniList uses its public GraphQL service and has no separate key field.
-Use the settings fields offered by the current editor for other source keys.
+Every model needs the TMDb key (in **Collections → Settings**), even when the
+ranking comes from another source: VODUM uses TMDb to recognize the titles.
+MyAnimeList also needs its Client ID. AniList needs no key.
 
 ## Anime collections
 
-MyAnimeList and AniList provide TV, film and popularity rankings. Popularity
-supports the compatible movie or series inventory; resulting collections are
-separate per selected library and content type. Non-adult formats and source
-limits are applied by the implementation. Missing identity information can
-prevent matching a title even if its name appears similar.
+MyAnimeList and AniList provide TV, film and popularity rankings. Each selected
+library gets its own collection. Adult titles are excluded. A title can stay
+unmatched when its identifiers are missing, even if its name looks the same.
 
 ## By platform
 
@@ -48,30 +44,29 @@ purchase and free offers do not qualify. This describes regional availability,
 not the studio that produced the work, and is not a direct scrape or exact copy
 of the current JustWatch website catalog.
 
-Successful per-title availability responses are cached for 24 hours. IDs are
-resolved from TMDb/IMDb/TVDb metadata without guessing from a title alone.
-Only media in the selected local library are published. Optional ARR acquisition
-can look for absent catalog entries through the saved route for that library.
-Unknown identities do not establish absence and do not authorize a new request.
+Availability is cached for 24 hours. Only media present in the selected library
+are published. With acquisition enabled, the missing titles can be requested from
+Sonarr/Radarr through the library's route; a title VODUM cannot identify is never
+requested.
 
 ## Publication and acquisition are separate
 
-Preview shows planned membership and acquisition without executing either.
-A run can publish local members, submit acquisition work when enabled, or use
-ARR-only mode. Existing ARR entries and confirmed previous requests are
-deduplicated. Bounded passes and saved offsets mean a large catalog can require
-more than one execution. See [Collections](collections/index.md) for run states.
+Preview shows what would be published and requested, without doing either. A run
+can publish the titles you have, request the missing ones when acquisition is
+enabled, or only request (ARR-only mode). Titles already in Sonarr/Radarr or
+already requested are not requested again. A large catalog can take several runs.
+See [Collections](collections/index.md#understand-the-result).
 
 ## Bundled franchise lists
 
-VODUM includes 32 editable movie/series lists. The catalogue now also covers
-Jurassic Park/World, Terminator, Matrix/Animatrix, James Bond, Mission: Impossible,
+VODUM includes 32 editable film and series lists, among them Jurassic Park/World,
+Terminator, Matrix/Animatrix, James Bond, Mission: Impossible,
 Conjuring, Indiana Jones, Pirates of the Caribbean, Planet of the Apes,
 Ghostbusters, Transformers, Rocky/Creed, John Wick, Resident Evil, Godzilla/Kong,
 Narnia, Dune, Shrek/Puss in Boots, The Walking Dead, Game of Thrones, Yellowstone,
 Doctor Who and Dragon Ball.
 
-Use **Lists → Linked collections and libraries → Manage Franchise links** to
-add these sources to an existing explicit Franchise selection. Upgrading adds
-the bundled lists without overwriting existing selections or local exclusions.
-Movie and series entries are matched only to their compatible library type.
+Use **Lists → Linked collections and libraries → Manage Franchise links** to add
+them to a Franchise configuration. Updates of VODUM add new bundled lists without
+changing your selections or the entries you disabled. Film entries only go to film
+libraries, series entries to series libraries.
