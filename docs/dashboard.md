@@ -13,7 +13,7 @@ configurations once, rather than counting individual target libraries:
 - **To review**: at least one warning, failure or absent result needs attention.
 
 Missing catalog titles or pending ARR acquisition can coexist with a successful
-synchronization. Open [Collections](collections.md) for the per-library result
+synchronization. Open [Collections](collections/index.md) for the per-library result
 and acquisition details. If a historical result was already purged before the
 persisted summary existed, a new synchronization supplies the next result.
 

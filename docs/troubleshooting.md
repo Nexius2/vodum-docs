@@ -59,4 +59,4 @@ without verifying whether the media was already added.
 [Library growth](library-growth.md) needs a completed measurement task and can
 retain an older snapshot after failure. A collection needs a recorded per-library
 synchronization result; absent history is not a successful run. Check the timestamp,
-configuration and [collection history](collections.md#understand-the-result).
+configuration and [collection history](collections/index.md#understand-the-result).

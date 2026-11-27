@@ -60,7 +60,7 @@ Preview shows planned membership and acquisition without executing either.
 A run can publish local members, submit acquisition work when enabled, or use
 ARR-only mode. Existing ARR entries and confirmed previous requests are
 deduplicated. Bounded passes and saved offsets mean a large catalog can require
-more than one execution. See [Collections](collections.md) for run states.
+more than one execution. See [Collections](collections/index.md) for run states.
 
 ## Bundled franchise lists
 

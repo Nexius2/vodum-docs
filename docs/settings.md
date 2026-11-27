@@ -43,5 +43,5 @@ Grafana. See [Dashboard API](api.md).
 - [Subscriptions](subscriptions.md): default duration, expiration and cleanup.
 - [Communications](communications.md): SMTP, Discord, timing and channel order.
 - [User portal](user-portal.md): public URL, authentication, visible sections and support.
-- [Collections](collections.md): shared metadata/source keys and collection schedules.
+- [Collections](collections/index.md): shared metadata/source keys and collection schedules.
 - [Deployment configuration](configuration.md): environment-only paths, proxy networks and timing.

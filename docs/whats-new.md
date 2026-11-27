@@ -22,7 +22,7 @@ minute, and never expose emails, IP addresses, server credentials or payments.
 
 ## Collections
 
-[Collections](collections.md) now has its own workspace, with reusable
+[Collections](collections/index.md) now has its own workspace, with reusable
 configurations, preview, run history, scheduling and optional Sonarr/Radarr
 acquisition. Sources include TMDb, IMDb, MyAnimeList, AniList and regional
 streaming platforms. See the [model and source guide](collection-sources.md).
@@ -32,7 +32,7 @@ configuration is successful when every selected library has a successful last
 synchronization. Missing titles and pending ARR acquisition can coexist with a
 successful publication; review the per-library details to distinguish them.
 
-Franchise lists can follow a [chronological (story) order](collections.md#chronological-order-of-a-list).
+Franchise lists can follow a [chronological (story) order](collections/index.md#chronological-order-of-a-list).
 VODUM lists include a reference order for the main continuity of 31 franchises,
 and you can save your own order per list.
 
