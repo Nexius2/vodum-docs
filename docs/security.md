@@ -16,6 +16,18 @@ VODUM_TRUSTED_PROXY_NETS=127.0.0.1/32,::1/128,172.18.0.0/16
 
 Use HTTPS, a firewall and the narrowest possible CIDRs.
 
+The production Waitress server preserves forwarded headers without interpreting
+them. VODUM's conditional proxy middleware checks the original direct peer
+against `VODUM_TRUSTED_PROXY_NETS` before applying those headers. This also works
+when trust is enabled in the interface rather than through `VODUM_TRUST_PROXY`.
+Do not configure Waitress with `trusted_proxy=*`: rewriting the peer address
+before this middleware runs would undermine its network check.
+
+After upgrading the server code, restart VODUM. Verify through the HTTPS proxy
+that session cookies carry `Secure`, HSTS is present and the client IP is resolved
+correctly. Direct HTTP LAN requests retain their existing HTTP cookie behaviour.
+
+
 ### Public user portal checklist
 
 1. Create a full backup and verify its integrity before publication.
@@ -70,6 +82,16 @@ Admin sessions are tracked server-side and validated on protected requests.
 Logout/revocation invalidates the server session; copying the previous cookie
 does not make it valid again. Authorization state is not cached for navigation
 speed. Portal sessions are independently scoped to their account and user.
+
+## Dashboard API tokens
+
+The [Dashboard API](api.md) is read-only and uses tokens created in
+**Settings > API access**. VODUM stores only a SHA-256 fingerprint of each
+token, shows the token once, limits each token to the access chosen at creation
+and to 60 calls per minute, and logs rejected calls without the token. Tokens
+are accepted only in the `Authorization` or `X-Api-Key` header. The API returns
+no emails, IP addresses, locations, server credentials, payments, notes or
+logs. Revoke a token as soon as the application using it is removed.
 
 ## Public assets and protected content
 

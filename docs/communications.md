@@ -31,6 +31,13 @@ and content, then use the explicit send action. Manual campaign email footers
 show the application name; template notifications retain the automated-message
 notice where applicable.
 
+New campaigns default to **All active users**, including **Active**, **Reminder**
+and **Expiring soon** statuses. Choose **All users** to include other statuses.
+Only users with a linked media account are eligible. Server, provider and
+subscription filters apply together with this audience choice when recipients
+are queued. Existing campaigns keep their previous all-users scope until edited;
+already queued recipients are unchanged.
+
 ## Inbox and portal support
 
 When portal quick messages are enabled, users can write in their personal support

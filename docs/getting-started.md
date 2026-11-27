@@ -2,7 +2,8 @@
 
 ## Requirements
 
-- Docker Engine and Docker Compose.
+- Docker Engine and Docker Compose. The published image `nexius2/vodum` is
+  built for x86-64 (amd64) on Python 3.14 and Debian 13 (trixie).
 - Persistent storage for `/appdata`.
 - A Plex token and/or Jellyfin API key.
 - Optional SMTP and Discord credentials.
@@ -50,3 +51,8 @@ docker compose logs -f vodum
 
 Startup applies idempotent database bootstrap and migrations automatically.
 Do not interrupt the first start after an upgrade.
+
+On Unraid, update the container from the **Docker** tab; the template pulls
+`nexius2/vodum:latest`. If you build the image yourself from the source (for
+example with `create-container.sh`), rebuild it after each update so the system
+packages match the Dockerfile.

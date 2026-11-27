@@ -33,6 +33,11 @@ and provider import options. The scheduler switch updates scheduled task state.
 Debug mode also exposes certain experimental settings, including payment-link
 controls when enabled; it is not proof that an experimental workflow is production-ready.
 
+## API access
+
+Create, review and revoke read-only tokens for dashboards such as Homepage or
+Grafana. See [Dashboard API](api.md).
+
 ## Related settings
 
 - [Subscriptions](subscriptions.md): default duration, expiration and cleanup.

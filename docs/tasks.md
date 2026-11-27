@@ -41,3 +41,17 @@ The optional [performance measurements](performance.md) distinguish HTTP waiting
 from supported media-job queue waiting. Restoring a backup waits for running work
 and suspends new starts until restart. Do not manually restart a provider addition
 that is already recorded as uncertain without checking its external result.
+
+## Expiration deletion and unavailable servers
+
+Before deleting expired accounts, VODUM checks the native API for every linked
+account. Connection failures, timeouts and HTTP 502/503/504 defer the deletion:
+an INFO log identifies the unreachable server and retained user. These deferrals
+alone do not fail the task. The server is checked again on the next scheduled run;
+other users on that unavailable server are deferred without repeating the failed
+request within the same run. Other reachable servers can still be processed.
+
+Local records remain until every native deletion is confirmed, including after a
+partial remote deletion. Authentication, TLS certificate and protection errors
+remain failures requiring attention. Unreachable can also mean a network or proxy
+problem; it does not prove that the server is powered off.

@@ -7,7 +7,10 @@ not call Plex or Jellyfin directly.
 
 - **Overview** — aggregate users, servers, watch time and top media.
 - **Location** — [user map](monitoring-map.md), live filters, heatmap and historical timeline.
-- **Now Playing** — live sessions, progress, playback decisions and artwork.
+- **Now Playing** — live sessions, progress, playback decisions, video quality
+  and artwork. The quality line shows the source (resolution, codec, HDR or
+  Dolby Vision) and, when the video is transcoded, the quality sent to the
+  player, for example `4K HEVC HDR → 1080p H.264`.
 - **Activity** — time-based playback trends.
 - **History** — completed sessions and session details.
 - **Libraries** — playback, [library growth](library-growth.md) and deferred media rankings.
@@ -17,7 +20,9 @@ not call Plex or Jellyfin directly.
 - **Policies** — active rules and paginated enforcement history.
 - **User portal** — portal usage when the portal is enabled.
 
-Collector delays do not immediately delete Plex sessions. Missing sessions are
+A server that misses one Now Playing poll is retried after a 5-minute cooldown;
+it is no longer kept "unavailable" until the next server check. Collector
+delays do not immediately delete Plex sessions. Missing sessions are
 confirmed across bounded refreshes, and a recent snapshot fallback is only used
 while the processing pipeline is genuinely busy.
 
@@ -36,9 +41,14 @@ section, which loads when visible. A loading placeholder is not a final zero.
 Historical aggregates reuse recent results; current collection delays can leave
 the last good snapshot visible.
 
+Historical tabs show a notice only while their figures are being prepared,
+after a failed refresh or when they are stale. Up-to-date figures show no
+"computed at" banner.
+
 Automatic refresh pauses when the page is hidden and resumes on return. The
 cached artwork proxy can show a previous image while refreshing it in the
-background. Historical computation and remote image retrieval can still take
+background. Posters needed by Now Playing go ahead of background Plex work in
+the shared Plex request queue. Historical computation and remote image retrieval can still take
 time; see [Performance](performance.md) to distinguish them.
 
 ## Usage-risk recommendations

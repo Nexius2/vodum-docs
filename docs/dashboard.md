@@ -28,5 +28,8 @@ own refresh paths. A loading or unavailable widget does not mean its count is ze
 
 On phones, the bottom bar provides Dashboard, Users, Monitoring and Servers,
 with a complete menu for other sections. User lists become readable cards,
-controls have larger touch targets, and wide tables remain locally scrollable.
-On desktop the sidebar remains the main navigation.
+controls have larger touch targets, and standard tables become labeled cards.
+This includes libraries, monitoring users/libraries and My collections. Sort links
+remain in a horizontal strip; menus and collection actions stay in each card.
+Refreshing rows keeps the card layout. Complex matrices retain horizontal scrolling.
+On desktop the sidebar remains the main navigation and tables remain tabular.

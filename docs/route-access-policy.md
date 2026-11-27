@@ -10,6 +10,7 @@ fall back to the administrator scope; they do not become public accidentally.
 | Setup | Wizard and initial linking callbacks | Setup state and authorization checked by the flow |
 | Portal authentication | Portal login, activation, recovery and provider callbacks | Enabled, validated portal authentication flows |
 | Portal | `/portal/...`, `/api/portal/...` | Session, role/feature permissions and user ownership as required |
+| Dashboard API | `/api/v1/...` | Read-only; a valid API token with the required access; IP filter and admin-host isolation still apply. See [Dashboard API](api.md) |
 | Administrator | Other administration pages and APIs | Valid administrator session and role |
 
 The existing monitoring artwork proxy remains administrative. A portal-specific

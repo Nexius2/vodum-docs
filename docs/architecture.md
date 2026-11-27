@@ -34,7 +34,9 @@ enforcement without waiting behind unrelated general or collection work. Portal
 media-request jobs additionally use their own durable, single-job worker.
 
 Different lanes can overlap. A lane still serializes its work, and SQLite and
-provider rate limits remain shared constraints. The global scheduler controls
+provider rate limits remain shared constraints. Plex requests from every lane
+share one queue per server (one request per second); artwork displayed on a
+page and control commands go ahead of background work in that queue. The global scheduler controls
 scheduled starts; the per-feature queue/worker lifecycle also matters.
 
 ## Recovery and restore

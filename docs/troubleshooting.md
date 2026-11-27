@@ -20,6 +20,23 @@ history and verify recipient email/Discord identity.
 **Now Playing delayed:** inspect the task queue and monitoring refresh tasks. A
 bounded stale fallback is expected while the sequential queue is busy.
 
+**A poster is missing in Now Playing:** search the logs for `Artwork fetch
+failed`. `plex_request_queue_busy` means Plex was busy with background work for
+the whole wait; an `http_status` value is Plex's own answer for that image. The
+poster is retried on the next refresh.
+
+**A server stays unavailable:** after a failed poll, VODUM retries the server
+once its 5-minute cooldown ends. If it stays unavailable, check its URL and
+token from inside the container.
+
+**Dashboard API errors:** `401` means a missing, unknown or revoked token,
+`403` a missing access (or an address blocked by the IP filter), `429` the
+60-calls-per-minute limit. See [Dashboard API](api.md#errors).
+
+**Statistics task error `sql_budget_exceeded`:** a statistics view needed more
+than the 90-second budget on its own. The previous figures stay visible. See
+[Performance](performance.md#persisted-historical-monitoring-statistics).
+
 **Restore fails:** verify archive format, encryption-key compatibility, free
 space and ZIP limits. Keep the original backup unchanged.
 

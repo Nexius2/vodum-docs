@@ -79,6 +79,7 @@ nav:
       - Referrals & invitations: referrals.md
       - Subscriptions & gifts: subscriptions.md
       - Servers & libraries: servers-libraries.md
+      - Compliance: server-configuration.md
       - Collections:
           - Overview: collections.md
           - Models & sources: collection-sources.md
@@ -101,6 +102,7 @@ nav:
   - Operations:
       - Deployment configuration: configuration.md
       - Security: security.md
+      - Dashboard API: api.md
       - Architecture: architecture.md
       - Route access policy: route-access-policy.md
       - Performance: performance.md
