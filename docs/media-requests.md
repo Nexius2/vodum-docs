@@ -1,5 +1,7 @@
 # Media requests
 
+<p class="vodum-location">Users → User portal → Media request settings</p>
+
 The portal can let users search for movies and series and request missing titles
 through Sonarr or Radarr, or through a Seerr instance (Overseerr or Jellyseerr).
 The administrator controls whether this section is available and which
@@ -28,7 +30,7 @@ libraries/services can receive requests.
    Changing the visible count does not change retention or delete requests.
 7. Optionally enable **Limit requests per user** (off by default) and choose
    the number of requests allowed per user per day, 7 days or 30 days. The same
-   limit applies to every member, with VODUM or Seerr. Only requests that were
+   limit applies to every member, with VODUM (Sonarr / Radarr) or Seerr. Only requests that were
    actually created count (not media already present or already requested),
    plus requests still in progress. Requests made directly in Seerr are not
    counted. A member at the limit sees "You have reached the maximum number of

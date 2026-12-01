@@ -1,5 +1,7 @@
 # Monitoring overview
 
+<p class="vodum-location">Monitoring</p>
+
 **Monitoring** shows what is played on your servers, now and in the past. It
 reads the data VODUM collects regularly, so its pages do not slow down Plex or
 Jellyfin.
@@ -11,16 +13,16 @@ Jellyfin.
 | Tab | What you find there |
 | --- | --- |
 | **Overview** | Users, servers, watch time and most-watched media |
-| **Location** | The [location map](monitoring-map.md) of playback, live or over a period |
 | **Now Playing** | Current streams with progress, quality and artwork |
+| **Location** | The [location map](monitoring-map.md) of playback, live or over a period |
+| **Policies** | Your [stream policies](policies.md) and recent enforcements |
+| **Usage risk** | Repeated IP/device patterns and suggested plan upgrades |
 | **Activity** | Playback trends over time |
 | **History** | Finished sessions and their details |
 | **Libraries** | Playback per library and [library growth](library-growth.md) |
 | **Users** | Watch time and activity per user |
 | **Servers** | Activity and availability per server |
-| **Usage risk** | Repeated IP/device patterns and suggested plan upgrades |
-| **Policies** | Your [stream policies](policies.md) and their recent enforcements |
-| **User portal** | Portal usage, when the portal is enabled |
+| **User portal** | Portal usage; only shown when the portal is enabled |
 
 In **Now Playing**, the quality line shows the source (resolution, codec, HDR or
 Dolby Vision) and, when the video is transcoded, what is sent to the player, for

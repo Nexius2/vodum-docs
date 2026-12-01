@@ -22,6 +22,12 @@ minute, and never expose emails, IP addresses, server credentials or payments.
 
 ## Collections
 
+All [23 collection models](collection-sources.md) have a guide, including
+Media list, Hidden gems, Family, By genre, By decade and By quality. Genre,
+decade and quality collections use bundled posters; dedicated decade artwork
+covers the 1920s through the 2030s. [Local-only models](collections/local-library.md)
+do not request downloads, and several need no TMDb key.
+
 [Collections](collections/index.md) now has its own workspace, with reusable
 configurations, preview, run history, scheduling and optional Sonarr/Radarr
 acquisition. Sources include TMDb, IMDb, MyAnimeList, AniList and regional
@@ -33,8 +39,26 @@ synchronization. Missing titles and pending ARR acquisition can coexist with a
 successful publication; review the per-library details to distinguish them.
 
 Franchise lists can follow a [chronological (story) order](collections/index.md#chronological-order-of-a-list).
-VODUM lists include a reference order for the main continuity of 31 franchises,
+VODUM lists include reference orders for the main continuities,
 and you can save your own order per list.
+
+## Media curation
+
+**Media → [Curation](curation.md)** finds missing or unsuitable posters, missing
+content ratings, unmatched titles and duplicates. Fix an individual title in
+the side panel, edit metadata, refresh it or run a background correction job
+on a selection. Scheduled automatic fixes are opt-in.
+
+Plex editions are distinguished from duplicates; **Show versions** reveals
+editions and multiple-file versions hidden by default. Jellyfin editions in
+separate folders can still appear as duplicates. Deleting a media from its
+panel deletes its server files after confirmation; collection cleanup does not.
+
+## Find the matching screen
+
+The documentation now follows the administration groups **Users**, **Servers**,
+**Media** and **VODUM**, with Dashboard and Monitoring alongside them. Use the
+[navigation guide](navigation.md) to locate a page or the right settings screen.
 
 ## Monitoring
 

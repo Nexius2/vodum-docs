@@ -28,12 +28,17 @@ that every action in the application is asynchronous.
 
 ## Background lanes
 
-General work, collections and monitoring have distinct serial worker lanes.
+General work, collections and monitoring have distinct worker lanes.
+Collections and monitoring are serial. The general lane has two slots: the main
+slot runs any task, the second only light tasks (`app/core/tasks/general_slots.py`).
+Two heavy tasks never overlap, exclusive tasks (backup, restore, integrity check,
+Tautulli import, migrations, consistency cleanup) run alone, and tasks of one
+conflict group (users and accesses) never overlap. An unclassified task is heavy.
 The monitoring lane handles collection of live state, queued refreshes and stream
 enforcement without waiting behind unrelated general or collection work. Portal
 media-request jobs additionally use their own durable, single-job worker.
 
-Different lanes can overlap. A lane still serializes its work, and SQLite and
+Different lanes can overlap. Each lane keeps these rules, and SQLite and
 provider rate limits remain shared constraints. Plex requests from every lane
 share one queue per server (one request per second); artwork displayed on a
 page and control commands go ahead of background work in that queue. The global scheduler controls

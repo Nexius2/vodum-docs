@@ -1,5 +1,7 @@
 # Communications
 
+<p class="vodum-location">Users → Communications</p>
+
 Communications sends emails and Discord messages to your users: automatic
 notifications (expiration, welcome, reminders…), campaigns you write yourself,
 and replies to messages sent from the portal.

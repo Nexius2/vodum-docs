@@ -1,72 +1,79 @@
 # Collections: models & sources
 
-A model decides where the titles of a collection come from. Choose the model
-that matches the collection you want, then use **Preview** on your library: only
-titles that are in your library (and match the filters) end up in the collection.
+**Open in VODUM:** Media → Collections → Catalog. The catalog has six main
+cards and 17 additional models under **More ways to discover**. All 23 models
+below are implemented. The editor offers compatible libraries and options.
 
-| Family | Models / source | Main choices |
-| --- | --- | --- |
-| Local lists | Media list | One searchable VODUM/custom list, enabled entries and compatible movie/series libraries |
-| Rankings | IMDb, TMDb | Source chart, movie/series library, ranking and limits |
-| Anime rankings | MyAnimeList, AniList | Top TV Anime, Top Anime Films, Most Popular Anime |
-| Streaming discovery | By country, worldwide | Country/region, content language and offered filters |
-| Availability | By platform | Country and selected subscription streaming services |
-| Freshness | Recent releases, recently added | Release/addition choices exposed by the editor |
-| Themes and audience | Seasonal, Kids, Family, Awards | Compatible media types and model-specific filters |
-| Geography and series of films | Top country, Continents, Franchises | Origin/region or franchise grouping |
-| People / editorial discovery | Memoria, Spotlight, Hidden gems | Model-specific people, discovery and publication rules |
+## Choose a model
 
-The editor only offers the sources, filters and media types that work together.
-A film-only model cannot be used on a series library.
+“Movies + series” means the model supports either type, with pairing where
+offered. Each library remains a separate publication target. “Optional”
+acquisition requires compatible Sonarr/Radarr routes; it is never enabled
+just by choosing a model.
+
+| Model | Media | TMDb key | Acquisition | Detailed guide |
+| --- | --- | --- | --- | --- |
+| Memoria | Movies + series | Required | Optional | [Tributes](collections/discovery.md#memoria) |
+| In the spotlight | Movies | Required | No | [Rotating local selection](collections/discovery.md#in-the-spotlight) |
+| Top Streaming by Country | Movies + series | Required | Optional | [Regional rankings](collections/streaming.md#top-streaming-by-country) |
+| Top Streaming Worldwide | Movies + series | Required | Optional | [World or continent](collections/streaming.md#top-streaming-worldwide) |
+| Seasonal | Movies | Web/both modes only | Web titles only | [Events and local themes](collections/discovery.md#seasonal) |
+| Latest releases by country | Movies + series | Required | No | [Original language and release date](collections/local-library.md#latest-releases-by-country) |
+| Media list | Movies + series | Required | Optional | [One selected list](collections/lists.md#media-list-or-franchise) |
+| Hidden gems | Movies + series | Required | Optional | [Ratings, votes and popularity](collections/discovery.md#hidden-gems) |
+| AniList | Movies + series | Required | Optional | [Anime charts](collections/rankings.md#anilist) |
+| MyAnimeList | Movies + series | Required + MAL Client ID | Optional | [Anime charts](collections/rankings.md#myanimelist) |
+| IMDb Top | Movies + series | Required | Optional | [IMDb charts](collections/rankings.md#imdb-top) |
+| Recently added | Movies + series | No | No | [Library addition dates](collections/local-library.md#recently-added) |
+| Kids | Movies + series | Required | Optional; audio restriction applies | [Streaming discovery](collections/discovery.md#kids) |
+| TMDb Top | Movies + series | Required | Optional | [Ratings, popularity and trends](collections/rankings.md#tmdb-top) |
+| Family | Movies + series | No | No | [Local Family/Kids genres](collections/local-library.md#family) |
+| Award Winners | Depends on award | Required | Optional | [Winning titles and editions](collections/discovery.md#award-winners) |
+| Top Country Media | Movies + series | Required | Optional | [Country of origin](collections/streaming.md#top-country-media) |
+| Franchise | Movies + series | Required | Optional | [One collection per linked list](collections/lists.md#media-list-or-franchise) |
+| By continent | Movies + series | Required for enrichment | No | [Production countries](collections/streaming.md#by-continent) |
+| By platform | Movies + series | Required | Optional | [Selected streaming services](collections/streaming.md#by-platform) |
+| By genre | Movies + series | No | No | [All matching local titles](collections/local-library.md#by-genre) |
+| By decade | Movies + series | No | No | [Release decades through 2030s and beyond](collections/local-library.md#by-decade) |
+| By quality | Movies | No | No | [4K, 1080p, 720p and SD](collections/local-library.md#by-quality) |
 
 ## Shared and additional keys
 
-Every model needs the TMDb key (in **Collections → Settings**), even when the
-ranking comes from another source: VODUM uses TMDb to recognize the titles.
-MyAnimeList also needs its Client ID. AniList needs no key.
+Save source keys in **Media → Collections → Configuration**. TMDb is needed by
+external discovery and models that enrich local metadata, but not every model.
+MyAnimeList additionally needs its own Client ID; AniList needs no separate key.
+For a first collection without source keys, choose By genre, By decade, By
+quality, Family or Recently added. Complete the library inventory first.
 
 ## Anime collections
 
-MyAnimeList and AniList provide TV, film and popularity rankings. Each selected
-library gets its own collection. Adult titles are excluded. A title can stay
-unmatched when its identifiers are missing, even if its name looks the same.
+[MyAnimeList and AniList](collections/rankings.md) provide TV, film and popularity
+rankings. Adult titles are excluded. Stable identifiers can be necessary even
+when names look similar.
+
+## By genre, decade and quality
+
+These models read only your library and publish every matching title without a
+title cap. Select the groups to keep. Quality is movies only and needs video
+resolution in the inventory. See [Your library](collections/local-library.md).
+Dedicated decade posters cover the 1920s through the 2030s.
 
 ## By platform
 
-Select a country and any available subset of Netflix, Prime Video, Disney+,
-Apple TV+, Max, Paramount+ and Canal+. Availability is checked per media type;
-unavailable choices are disabled for that country. Collection names include the
-country so catalogs remain distinguishable.
-
-Membership uses JustWatch availability exposed through TMDb watch-provider data,
-limited to **subscription / flatrate** offers in the selected country. Rental,
-purchase and free offers do not qualify. This describes regional availability,
-not the studio that produced the work, and is not a direct scrape or exact copy
-of the current JustWatch website catalog.
-
-Availability is cached for 24 hours. Only media present in the selected library
-are published. With acquisition enabled, the missing titles can be requested from
-Sonarr/Radarr through the library's route; a title VODUM cannot identify is never
-requested.
+Choose the country and supported services, then publish the matching local
+titles. Subscription availability is different from production country and from
+the country ranking. See [Streaming & geography](collections/streaming.md).
 
 ## Publication and acquisition are separate
 
-Preview shows what would be published and requested, without doing either. A run
-can publish the titles you have, request the missing ones when acquisition is
-enabled, or only request (ARR-only mode). Titles already in Sonarr/Radarr or
-already requested are not requested again. A large catalog can take several runs.
-See [Collections](collections/index.md#understand-the-result).
+Preview changes nothing on your servers. Publication groups local titles;
+optional acquisition requests eligible missing ones. Some models are local-only
+and never request downloads. Plex and Jellyfin also differ in visibility and
+collection ordering. See [Configuration & runs](collections/configuration.md).
 
 ## Bundled franchise lists
 
-VODUM includes 32 editable film and series lists, among them Jurassic Park/World,
-Terminator, Matrix/Animatrix, James Bond, Mission: Impossible,
-Conjuring, Indiana Jones, Pirates of the Caribbean, Planet of the Apes,
-Ghostbusters, Transformers, Rocky/Creed, John Wick, Resident Evil, Godzilla/Kong,
-Narnia, Dune, Shrek/Puss in Boots, The Walking Dead, Game of Thrones, Yellowstone,
-Doctor Who and Dragon Ball.
-
-Use **Lists → Linked collections and libraries → Manage Franchise links** to add
-them to a Franchise configuration. Updates of VODUM add new bundled lists without
-changing your selections or the entries you disabled. Film entries only go to film
-libraries, series entries to series libraries.
+VODUM supplies 32 editable movie/series lists. **Franchise** creates a collection
+per linked list when at least two distinct local titles match. **Media list**
+uses one selected list without that two-title threshold. Both are managed in
+**Lists**; see [list membership, story order and links](collections/lists.md).

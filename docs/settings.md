@@ -1,5 +1,7 @@
 # Settings
 
+<p class="vodum-location">VODUM → Settings</p>
+
 **Settings** holds the general options of your VODUM instance. Subscriptions,
 Communications and the user portal have their own settings screens.
 

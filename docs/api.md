@@ -1,5 +1,7 @@
 # Dashboard API
 
+<p class="vodum-location">VODUM → Settings → API access</p>
+
 VODUM has a read-only API for dashboards such as Homepage, Grafana or Homarr,
 and for your own scripts. It only reads data: nothing can be created, changed
 or deleted through it.

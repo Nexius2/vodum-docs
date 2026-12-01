@@ -1,19 +1,23 @@
 # Migrations
 
+<p class="vodum-location">Servers → Migrations</p>
+
 A migration moves users and their library access from one server to another,
 for example from Plex to Jellyfin, step by step and with a report.
 
-## When the menu is available
+## When migration is possible
 
-**Migrations** appears when you have at least one possible pair of servers:
+**Migrations** is always in the menu, in the **Servers** group. A migration needs
+at least one possible pair of servers:
 
 - a Plex server and a Jellyfin server;
 - two different Jellyfin servers;
 - two Plex servers owned by **different** Plex accounts (two servers of the same
   account already share their users). Synchronize them first so VODUM knows their owner.
 
-Sonarr, Radarr and Seerr do not count. Both servers must be online to analyze
-and run a migration. Past migrations and reports are kept even if the menu disappears.
+Without such a pair, the page explains what migrations are for and why none is
+possible yet. Sonarr, Radarr and Seerr do not count. Both servers must be online
+to analyze and run a migration.
 
 ## Quick start
 

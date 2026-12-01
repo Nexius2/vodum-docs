@@ -1,5 +1,7 @@
 # Logs
 
+<p class="vodum-location">VODUM → Logs</p>
+
 The **Logs** page lists what VODUM did and the errors it met.
 
 - Filter by level (info, warning, error…) or search for a word, a task or a server.

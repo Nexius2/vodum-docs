@@ -1,5 +1,7 @@
 # Set up the portal
 
+<p class="vodum-location">Users → User portal</p>
+
 The user portal is an optional space at `/portal` where each of your users can
 see their own account: subscription, media access, requests, server status and
 support. It never gives access to VODUM administration.
@@ -58,8 +60,23 @@ never shown.
 
 ## Support
 
-Set the support contact, whether its email is visible and whether users can send
-quick messages. Their messages arrive in **Communications → Inbox**.
+In the **Help and support** tab of the **User portal** page (shown when the
+section is ticked), set the help text, whether the support email is visible and
+whether users can send quick messages. Their messages arrive in **Communications → Inbox**.
+
+## Banners
+
+The **Banners** tab of the **User portal** page, shown once the portal is
+enabled, shows a message at the top of every portal page. For each banner, choose:
+
+- the message, in plain text (line breaks are kept, it is not translated);
+- the level: **Info**, **Warning** or **Important** (Important banners come first);
+- who sees it: all users, or only users with an account on the selected servers;
+- the start date and time and, optionally, the end (VODUM timezone);
+- whether it is enabled and whether users can close it.
+
+A closed banner stays hidden in that user's browser until you edit it. Use
+**Preview a user portal** to see the banners a given user receives.
 
 ## Branding and phones
 

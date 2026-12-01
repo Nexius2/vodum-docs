@@ -1,5 +1,7 @@
 # Library growth
 
+<p class="vodum-location">Monitoring → Libraries</p>
+
 Open **Monitoring → Libraries** to see, for each library, how much was played and
 how much was added. Choose a period of **7 days**, **30 days** or **1 year**.
 

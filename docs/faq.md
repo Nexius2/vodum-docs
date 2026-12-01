@@ -14,6 +14,32 @@ Most features work on both. Some depend on what the server allows: for example,
 Jellyfin cannot sort a collection in a custom order. Test a workflow on a few
 users before using it widely.
 
+## Collections and curation
+
+**Which collection models need no source API key?**
+By genre, By decade, By quality, Recently added and Family. Seasonal also offers
+a library-only mode. Other models can use TMDb even when they only publish local
+titles. See the [complete model comparison](collection-sources.md).
+
+**Are “More ways to discover” models available?**
+Yes. Those models are configurable from the Catalog, including Media list,
+Hidden gems, genres, decades and quality. See [Collections](collections/index.md).
+
+**Why does a collection not include a title I have?**
+Check the inventory, library type, identifiers and model filters. “Country” can
+mean streaming availability, origin or original language depending on the model.
+Preview and History explain the result. See [configuration and runs](collections/configuration.md).
+
+**Where is Curation, and does it delete duplicates automatically?**
+Open **Media → Curation**. It finds metadata issues and duplicates. Automatic
+fixes are opt-in and never delete duplicates. **Delete the media** is a separate,
+confirmed action that deletes the media files. See [Curation](curation.md).
+
+**Why is a Director's Cut listed as a duplicate?**
+Plex named editions are distinguished and hidden until **Show versions** is on.
+Jellyfin does not expose equivalent edition labels, so editions in separate
+folders can still be reported as duplicates. Review before deleting anything.
+
 ## Users and subscriptions
 
 **Are users deleted when their subscription expires?**

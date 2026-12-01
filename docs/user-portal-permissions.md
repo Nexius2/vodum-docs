@@ -1,5 +1,7 @@
 # Portal permissions
 
+<p class="vodum-location">Users → User portal</p>
+
 What a portal user can see and do, compared with you as administrator. Every
 page is checked on the server: hiding a link is never the only protection.
 

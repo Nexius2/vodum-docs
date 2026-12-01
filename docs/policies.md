@@ -1,5 +1,7 @@
 # Stream policies
 
+<p class="vodum-location">Monitoring → Policies</p>
+
 Stream policies limit what users can play at the same time: number of streams,
 public IPs, bitrate, transcodes or devices. VODUM checks active playback every
 60 seconds and warns the user, or stops a stream, when a rule is broken.

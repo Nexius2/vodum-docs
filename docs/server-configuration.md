@@ -1,5 +1,7 @@
 # Compliance
 
+<p class="vodum-location">Servers → Compliance</p>
+
 **Compliance** shows the settings of your Plex and Jellyfin servers in one
 place, keeps reference profiles, checks that servers follow them and, if you
 allow it, changes settings on servers. It stays readable whether you have one
@@ -10,7 +12,7 @@ the operating mode to **Manual remediation**, and even then only after a
 preview and your confirmation. Profiles, groups and exceptions are stored in
 VODUM only.
 
-Open **Compliance** in the menu, under **Servers & libraries**. The section has
+Open **Compliance** in the menu, in the **Servers** group. The section has
 five tabs:
 
 | Tab | What it is for |

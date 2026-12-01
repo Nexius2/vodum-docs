@@ -101,6 +101,9 @@
 .vodum-card span { display: block; color: var(--vodum-muted); font-size: .72rem; line-height: 1.6; }
 .md-typeset .vodum-card .vodum-card-kicker { color: var(--md-typeset-a-color); font-size: .6rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
 .md-typeset img { border-radius: .7rem; }
+.md-typeset .vodum-location { display: inline-block; margin: .25rem 0 1rem; padding: .35rem .7rem; border: 1px solid var(--vodum-border); border-radius: .5rem; background: var(--vodum-panel); color: var(--md-typeset-a-color); font-size: .68rem; font-weight: 600; }
+.md-typeset .grid.cards > ul > li { border-color: var(--vodum-border); border-radius: var(--vodum-radius); background: var(--vodum-panel); }
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-primary-fg-color); }
 @media (max-width: 76.234375em) {
   .md-nav--primary .md-nav__title[for="__drawer"] { background: #0f172a; color: #f1f5f9; border-bottom: 1px solid #29364d; }
 }

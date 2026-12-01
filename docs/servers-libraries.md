@@ -1,5 +1,7 @@
 # Servers & libraries
 
+<p class="vodum-location">Servers → Servers & libraries</p>
+
 This is where you connect VODUM to your Plex and Jellyfin servers, and to the
 Sonarr, Radarr or Seerr services used for requests.
 
@@ -33,6 +35,14 @@ Change library access per user, or for several users at once. Changes are sent
 to the server by a background task: check [Tasks](tasks.md) before considering
 a change done. When a library disappears from the server, its accesses are
 removed from VODUM too.
+
+## Display language
+
+Each library has a **display language** in the Libraries table: the language
+your media server uses for that library. When you change it, VODUM offers to
+apply it to the library settings on Plex or Jellyfin (metadata language and
+country). It is also the default language of new collections on that library
+and of searches on the [Curation](curation.md) page.
 
 ## Sonarr, Radarr and Seerr
 

@@ -1,5 +1,7 @@
 # Location map
 
+<p class="vodum-location">Monitoring → Location</p>
+
 Open **Monitoring → Location** to see on a map where playback comes from, based
 on the IP address of each stream. Only administrators see this map.
 

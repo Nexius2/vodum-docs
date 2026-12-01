@@ -1,5 +1,7 @@
 # Referrals & invitations
 
+<p class="vodum-location">Users → Users → Referrals</p>
+
 Three different things are called "invitation" in VODUM. This page explains
 each of them.
 
@@ -28,8 +30,12 @@ its state before changing a subscription by hand.
 ## Invitations from the portal
 
 When enabled, an active user can invite a friend from their subscription page.
-The friend gets the same plan and the same servers as the person who invited
-them; the user cannot choose other servers or rights. VODUM checks the email,
+The friend gets access to the same servers and libraries as the person who
+invited them; the user cannot choose other servers or rights. The friend has
+their own subscription, like any new user: the default plan, ending after the
+**Default subscription duration** set in Subscriptions > Settings. Nothing is
+taken from the sponsor's subscription. Their username is taken from their email
+address. VODUM checks the email,
 refuses an address that already exists, records the referral and sends the
 invitations.
 

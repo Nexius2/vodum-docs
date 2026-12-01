@@ -82,3 +82,23 @@ already added.
 [Library growth](library-growth.md) needs at least two daily scans before showing
 figures. A collection shows a result only after it has run on each library; no
 history does not mean success. See [Collections](collections/index.md#understand-the-result).
+
+## Collections or curation look incomplete
+
+- **A collection model is missing:** open **Media → Collections → Catalog** and
+  check **More ways to discover**. See [all models](collection-sources.md).
+- **A collection waits for inventory:** use **Configuration → Refresh inventory**,
+  then check the per-library result and the collections task queue.
+- **By quality finds nothing:** refresh inventory so it includes video dimensions;
+  the model supports movies, not series.
+- **Curation is empty:** run **Analyze media quality** in **VODUM → Tasks**.
+  This is different from the collection inventory task.
+- **Curation keeps loading:** wait for its retry, or use **Retry** when offered.
+  Check Tasks and Logs if it continues to fail.
+- **A metadata correction is not reflected in collections:** refresh the
+  [collection inventory](collections/configuration.md#library-inventory), then preview/run.
+- **An edition appears among duplicates:** check **Show versions** and the
+  [Plex/Jellyfin edition differences](curation.md#duplicates-editions-and-versions).
+
+For the distinction between collection cleanup and media-file deletion, see
+[Curation](curation.md#editing-and-deleting).
