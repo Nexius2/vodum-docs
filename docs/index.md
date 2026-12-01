@@ -1,5 +1,5 @@
 ---
-title: VODUM documentation
+title: What is VODUM?
 hide:
   - toc
 ---
@@ -10,50 +10,105 @@ hide:
 
 # Your media servers. One place to manage them.
 
-VODUM brings users, subscriptions, library access, collections, curation and monitoring
-together. Give your users their own portal while keeping administration in your hands.
+VODUM is a self-hosted management platform for Plex and Jellyfin administrators.
+It brings people, subscriptions, library access, playback monitoring and media
+organization together, and gives members their own optional user portal.
 
 <div class="vodum-actions" markdown>
 
 [Install VODUM](getting-started.md){ .vodum-button .vodum-button--primary }
-[Find your way around](navigation.md){ .vodum-button }
+[Explore administration](navigation.md){ .vodum-button }
+[Use the member portal](portal/index.md){ .vodum-button }
 
 </div>
 </div>
 
-## The same menu as VODUM
+## What is VODUM?
 
-Use **Dashboard** and **Monitoring** for an overview; **Users** for accounts,
-subscriptions, messages and the portal; **Servers** for libraries, compliance
-and migrations; **Media** for collections and curation; **VODUM** for settings,
-backups, tasks and logs.
-[Find a screen or the right settings page →](navigation.md)
+VODUM connects to your existing media servers and keeps their administration in
+one place. You can manage several Plex and Jellyfin servers together, while a
+single person can hold media accounts on more than one server. Playback remains
+in your Plex/Jellyfin apps; VODUM handles the management and visibility around it.
 
-## Find your guide
+It runs on your own infrastructure with persistent storage for its configuration,
+database and secrets. Install the Docker container through Unraid Community
+Applications or Docker Compose, then connect the services you use.
+
+## Manage people and their access
+
+Keep user details, linked media accounts, subscriptions and library access
+connected. Create and follow invitations, review pending access changes, merge
+duplicate people when appropriate and manage each account's provider-specific
+options. Protected owner/administrator accounts have restricted actions.
+
+Subscription plans define durations, stream defaults and expiration behavior.
+You can assign plans, grant extra days, manage referral rewards and decide
+whether expiration only changes status, warns a user or removes access.
+
+Email and Discord communications bring automatic notifications, reusable
+templates, targeted campaigns and delivery history together. When enabled,
+portal members can also write to you through a private support conversation.
+
+## Monitor playback and your servers
+
+The dashboard summarizes users, servers, collections and recent activity.
+Monitoring provides current streams, playback quality and transcoding details,
+session history, activity trends, locations, user/server reports and library
+growth. Historical reports are prepared by background tasks.
+
+Stream policies apply supported playback rules, with a history of enforcement.
+Usage-risk reports help review repeated device or network patterns in context.
+Compliance compares Plex/Jellyfin settings against reference profiles and can
+apply explicitly reviewed changes in manual remediation mode.
+
+## Organize and maintain your media
+
+Collections create and maintain curated groups on selected libraries. Choose
+from 23 models: lists and franchises, ratings and anime charts, streaming
+platforms and countries, themes, tributes, hidden gems, recent titles, genres,
+decades and video quality. Preview the result, choose publication options and
+schedule future runs. Compatible models can optionally request missing titles
+through Sonarr/Radarr routes.
+
+Curation helps maintain the metadata behind those libraries: find missing or
+unsuitable posters, missing content ratings, unmatched titles and duplicates.
+Review editions and versions, choose matches and artwork, edit metadata or run
+background corrections on a selection. Scheduled automatic fixes are opt-in.
+
+## Give members their own portal
+
+The optional portal lets members sign in and review their own profile, media
+access, server status, subscription and personal playback. Where enabled, they
+can request films/shows, follow request results, read renewal instructions,
+invite a friend or contact support.
+
+You choose the available sections, sign-in methods, request services and limits.
+The portal uses your application name and logo. Members see their own account;
+the administration workspace remains separate.
+
+## Run VODUM on your terms
+
+Background tasks handle synchronization, access updates, collections, curation,
+monitoring, notifications and backups. Schedules, run results and logs help
+follow work that takes time. Full backups support recovery; read-only API tokens
+can feed external dashboards such as Homepage or Grafana.
+
+Features depend on the connected services and their capabilities. For example,
+Plex and Jellyfin expose different collection sorting/promotion options.
+Optional request services, SMTP and Discord need their own configuration.
+Use trusted networking or a correctly configured HTTPS reverse proxy, and keep
+the data volume and encryption key backed up.
+
+## Choose your documentation
 
 <div class="vodum-cards">
-<a class="vodum-card" href="users/"><span class="vodum-card-kicker">Manage</span><strong>Users & access</strong><span>Connect identities, assign plans, manage invitations and control library access.</span></a>
-<a class="vodum-card" href="collections/"><span class="vodum-card-kicker">Media → Collections</span><strong>Choose from 23 collection models</strong><span>Genres, decades, quality, lists, rankings, platforms and editorial selections. Compare requirements, preview and schedule.</span></a>
-<a class="vodum-card" href="curation/"><span class="vodum-card-kicker">Media → Curation</span><strong>Repair library metadata</strong><span>Fix posters, content ratings and matches. Review duplicates and editions, edit titles and follow background corrections.</span></a>
-<a class="vodum-card" href="monitoring/"><span class="vodum-card-kicker">Monitor</span><strong>Playback & activity</strong><span>Follow live sessions, explore the location map and track library growth and stream policies.</span></a>
-<a class="vodum-card" href="user-portal/"><span class="vodum-card-kicker">Share</span><strong>The user portal</strong><span>Offer personal profiles, subscriptions, media requests and system status on desktop and mobile.</span></a>
-<a class="vodum-card" href="communications/"><span class="vodum-card-kicker">Communicate</span><strong>Email & Discord</strong><span>Configure channels, automate notifications and send targeted campaigns.</span></a>
-<a class="vodum-card" href="server-configuration/"><span class="vodum-card-kicker">Align</span><strong>Server compliance</strong><span>Compare the settings of your Plex and Jellyfin servers, keep reference profiles and fix differences after a preview.</span></a>
-<a class="vodum-card" href="backup/"><span class="vodum-card-kicker">Operate</span><strong>Backups & maintenance</strong><span>Understand scheduled work, restore your instance and diagnose slow pages.</span></a>
-<a class="vodum-card" href="troubleshooting/"><span class="vodum-card-kicker">Get help</span><strong>Troubleshooting & FAQ</strong><span>Find what to check when something does not work, and answers to common questions.</span></a>
+<a class="vodum-card" href="getting-started/"><span class="vodum-card-kicker">Installation</span><strong>Install, configure and upgrade</strong><span>Unraid, Docker Compose, first-run setup, persistent storage, security and troubleshooting.</span></a>
+<a class="vodum-card" href="navigation/"><span class="vodum-card-kicker">Administration</span><strong>Find the same menu as in VODUM</strong><span>Dashboard, Monitoring, Users, Servers, Media and VODUM, with the tabs of each workspace.</span></a>
+<a class="vodum-card" href="portal/"><span class="vodum-card-kicker">User portal</span><strong>Help for members</strong><span>Sign in, edit your profile, check your access, request media and read your subscription or playback history.</span></a>
+<a class="vodum-card" href="whats-new/"><span class="vodum-card-kicker">Current development</span><strong>Read what's new</strong><span>Discover recent changes and the guides that explain how to use them.</span></a>
 </div>
 
-## First time here?
-
-1. [Install VODUM and complete the setup wizard](getting-started.md).
-2. [Connect and synchronize your servers](servers-libraries.md).
-3. [Configure subscriptions](subscriptions.md) and [communications](communications.md).
-4. [Create a full backup](backup.md) and review [security](security.md).
-5. [Analyze your media](curation.md), then [choose a collection model](collection-sources.md).
-6. Enable the [user portal](user-portal.md) and [media requests](media-requests.md) when ready.
-
 !!! info "Documentation and installed versions"
-    These guides follow the current development of VODUM. A feature described
-    here may only reach your installation with the next update; see [What's new](whats-new.md).
-
-VODUM is beta software. Create a full backup before each upgrade.
+    These guides follow the current development of VODUM. A feature may require
+    updating your installation. VODUM is beta software; create a full backup
+    before each upgrade and check the relevant provider limits.

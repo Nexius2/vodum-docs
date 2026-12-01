@@ -1,6 +1,15 @@
-# Set up the portal
+# User portal settings
 
 <p class="vodum-location">Users → User portal</p>
+
+This is the **administrator configuration** guide. If you are a member looking
+for help with your profile, requests or subscription, open the separate
+[User portal guide](portal/index.md).
+
+The administration workspace has **Settings**, **Help and support** (when
+enabled) and **Banners** (once the portal is enabled). Request-engine settings
+are part of the Settings screen; see [Media request configuration](media-requests.md).
+
 
 The user portal is an optional space at `/portal` where each of your users can
 see their own account: subscription, media access, requests, server status and

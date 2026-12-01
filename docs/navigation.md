@@ -1,9 +1,14 @@
-# Find your way around
+# Administration
 
-The documentation follows VODUM's administration menu. Open the same group in
-the application and in these guides. Page names below use the English interface;
-translated installations keep the same grouping. The member portal has its own
-navigation and does not give access to administration.
+This section follows the **administration UI**, with the same menu groups and
+workspace tabs. Open the menu on the left, then choose the tab you are using
+in VODUM. Guide names use the English interface; translated installations keep
+the same grouping.
+
+The documentation has four top-level tabs:
+[Home](index.md) presents VODUM, [Installation](getting-started.md) covers setup
+and upgrades, **Administration** explains management screens, and
+[User portal](portal/index.md) helps members use their own interface.
 
 ## Administration menu
 
@@ -56,10 +61,30 @@ Communications inbox and the Monitoring tab for portal usage.
 On a phone, use the bottom navigation and its full menu. Within a workspace,
 tabs may scroll horizontally; an action can open a full-screen side panel.
 
-## Member portal
+## Administration settings or member portal?
 
 Members open `/portal` and see only the sections you enable: their profile,
 subscription, requests, system status, personal monitoring and support.
 Configure these from **Users → User portal** in administration. See
-[what members see](user-portal.md#what-users-see) and
+[the member guide](portal/index.md) and
 [portal permissions](user-portal-permissions.md).
+
+## Workspace tabs
+
+The navigation under each menu mirrors the application's tabs:
+
+| Workspace | Tabs |
+| --- | --- |
+| Monitoring | Overview, Now Playing, Location, Policies, Usage risk, Activity, History, Libraries, Users, Servers, User portal |
+| Users | Users, Referrals, Referral settings; an opened user has General, Monitoring, Access, Notification history and Media information |
+| Subscriptions | Plans, Assignments, Policies, Gifts, Settings |
+| Communications | Inbox (when enabled), Campaigns, Templates, History, Settings |
+| User portal (administration) | Settings, Help and support (when enabled), Banners (when enabled) |
+| Servers & libraries | Servers, Libraries |
+| Compliance | Overview, Settings, Profiles, Groups, History |
+| Collections | Catalog, My collections, Lists, History, Configuration |
+
+Settings, Curation and other single-page screens are listed directly. Additional
+model guides sit under the Collections catalog. Technical references and
+troubleshooting are linked from [Documentation](administration/documentation.md)
+and the relevant screen; they are not extra top-level tabs.

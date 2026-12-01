@@ -1,6 +1,11 @@
-# Media requests
+# Media request configuration
 
 <p class="vodum-location">Users → User portal → Media request settings</p>
+
+This guide is for **administrators configuring requests**. Members should use
+[Media requests in the user portal](portal/requests.md) for search, submission
+and result messages.
+
 
 The portal can let users search for movies and series and request missing titles
 through Sonarr or Radarr, or through a Seerr instance (Overseerr or Jellyseerr).

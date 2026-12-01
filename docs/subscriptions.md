@@ -1,10 +1,10 @@
-# Subscriptions & gifts
+# Subscriptions
 
 <p class="vodum-location">Users → Subscriptions</p>
 
 A plan (subscription template) sets a duration, a number of streams and other
 defaults. Each user gets a plan, with an expiration date. The **Subscriptions**
-page has five tabs: **Gifts**, **Plans**, **Assignments**, **Policies** and **Settings**.
+page has five tabs: **Plans**, **Assignments**, **Policies**, **Gifts** and **Settings**.
 
 ![The Plans tab of Subscriptions](screenshots/subscriptions.png)
 

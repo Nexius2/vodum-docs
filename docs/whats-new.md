@@ -56,9 +56,10 @@ panel deletes its server files after confirmation; collection cleanup does not.
 
 ## Find the matching screen
 
-The documentation now follows the administration groups **Users**, **Servers**,
-**Media** and **VODUM**, with Dashboard and Monitoring alongside them. Use the
-[navigation guide](navigation.md) to locate a page or the right settings screen.
+The documentation has four main tabs: **Home**, **Installation**,
+**Administration** and **User portal**. Administration follows the application
+menus and workspace tabs; the portal section explains the member UI. Use the
+[administration guide](navigation.md) or [member portal guide](portal/index.md).
 
 ## Monitoring
 
